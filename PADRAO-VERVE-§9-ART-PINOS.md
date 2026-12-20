@@ -23,9 +23,9 @@ em que uma peça nasce na ART PINOS ("Conversa → Planejamento → Produção �
 | 01 · A tábua | Hero: "Madeira com assinatura, feita só para você." | **A tábua de pinus bruta sobre a bancada, a plaina e a fita métrica** |
 | 02 · As linhas | "Peças feitas sob medida, do pinus ao planejado." | Tábuas numeradas a lápis (Nº 01, 02…) e **fita métrica que corre junto com o trilho** |
 | 03 · A bancada | "Feito pela ART PINOS." | **Peças reais deitadas na bancada**, presas com fita crepe, legenda a lápis; filtro = **marcas na fita métrica** |
-| 04 · O risco | "Monte sua peça em 3D." | A prancheta: régua no topo, marcas de canto. O configurador aparece como o lugar do risco |
+| 04 · O risco | "Monte sua peça em 3D." | A prancheta: régua no topo da visualização. O configurador aparece como o lugar do risco |
 | 05 · Uma ou muitas | "Uma peça única ou muitas peças." | Uma tábua sozinha × **pilha de tábuas** (atacado) |
-| 06 · Do risco à peça | "Da sua ideia até a peça pronta." | **Uma tábua que muda de estado conforme se rola**: risco a lápis → cotas → plaina → peça real (aparador de pinus de três portas) |
+| 06 · Do risco à peça | "Da sua ideia até a peça pronta." | **Uma tábua que muda de estado conforme se rola**: risco a lápis → cotas ("sua medida", "altura") → plaina → peça real (aparador de pinus de três portas) |
 | 07 · O pinus | "Por que pinus?" | **Anéis de crescimento** de um tronco que se desenham ao rolar ("madeira de cultivo") |
 | 08 · Dúvidas | FAQ | Notas numeradas a lápis |
 | 09 · Ficha | "Conte sua ideia." | **Ficha de pedido** pautada (o formulário dela, os mesmos campos) |
@@ -63,7 +63,7 @@ como ilustração de cota no hero.
 2. **As fotos reais das peças**: a tábua em folha é a peça revelada pela plaina; o aparador de pinus de três portas
    é o fim da cena "Do risco à peça"; as demais estão na bancada, com as legendas reais.
 3. **O configurador 3D e a sua linguagem de cotas**: as linhas laranja de "Medidas" (cm) viram o idioma gráfico
-   do site inteiro: fita métrica, cotas a lápis e "160 cm × 80 cm", a medida padrão do aparador no próprio configurador.
+   do site inteiro: fita métrica, cotas a lápis e o "sua medida" da dona. As cotas do risco não trazem números: as medidas de cada peça real não estão no site, então não as invento.
 
 ## (d) Proibições em relação à rodada 2
 
