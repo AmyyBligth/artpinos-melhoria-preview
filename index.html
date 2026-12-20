@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<script>document.documentElement.classList.add("js")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ART PINOS | Móveis e peças em pinus sob medida em Fortaleza</title>
 <meta name="description" content="Móveis de pinus sob medida, móveis planejados, montagem, tábuas e peças artísticas. Da peça exclusiva ao atacado. Fortaleza, CE.">
@@ -264,8 +265,80 @@ button.btn{background:transparent;font-family:var(--sans)}button.btn-p{backgroun
 .fg li{margin-bottom:2px}.fg li a{display:inline-block;padding:7px 0}
 .duo ul{margin-bottom:32px}
 @media(max-width:860px){.menu{visibility:hidden}.open .menu{visibility:visible}}
+
+/* ===== Rodada 2: escala de espaçamento, hero, galeria, movimento, localização, rodapé ===== */
+:root{--s1:8px;--s2:16px;--s3:24px;--s4:clamp(32px,4vw,48px);--s5:clamp(56px,7vw,88px);--s6:clamp(80px,10vw,128px);--ease:cubic-bezier(.2,.7,.2,1)}
+section{padding:var(--s6) 0}.head{margin-bottom:var(--s4)}.final{padding:var(--s2) 0 var(--s6)}
+.filters{margin:var(--s3) 0 var(--s4)}#gf{margin-bottom:var(--s4)}#rc{margin-bottom:var(--s3)}
+.duo{gap:var(--s3)}.stats{margin-top:var(--s5);gap:var(--s3)}.galcta{margin-top:var(--s4)}
+.btn{min-height:52px;padding:0 30px;gap:10px;letter-spacing:.01em}.menu .btn{min-height:44px;padding:0 22px}
+.btn-p{position:relative;overflow:hidden;isolation:isolate}.btn-p::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.5) 50%,transparent 70%);transform:translateX(-130%);transition:transform .9s var(--ease)}.btn-p:hover::after{transform:translateX(130%)}
+.btn-d,.btn-o{transition:background .35s,color .35s,transform .35s,border-color .35s}.btn-d:hover,.btn-o:hover{transform:translateY(-2px)}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .95s var(--ease),transform .95s var(--ease);transition-delay:calc(var(--rd,0)*90ms)}.js .rv.in{opacity:1;transform:none}
+.js .stack .sc.rv{transform:translateY(40px) scale(.98)}.js .stack .sc.rv.in{transform:none}
+/* hero */
+.glow{position:absolute;inset:-20%;z-index:0;pointer-events:none;background:conic-gradient(from 0deg at 68% 42%,transparent 0deg,rgba(255,200,87,.10) 40deg,transparent 90deg,rgba(255,154,77,.12) 200deg,transparent 260deg);animation:spin 60s linear infinite;mix-blend-mode:screen}
+.hstage{position:relative;will-change:transform}
+.tilt{box-shadow:0 60px 100px -40px rgba(255,154,77,.55),0 0 0 1px rgba(255,255,255,.06)}
+.tilt>img.ph0{animation:kb 22s ease-in-out infinite alternate;transform-origin:60% 40%}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.08) translate(-1.5%,1%)}}
+.tilt::before{content:"";position:absolute;inset:-40%;z-index:2;pointer-events:none;background:linear-gradient(115deg,transparent 42%,rgba(255,236,200,.28) 50%,transparent 58%);animation:sweep 9s var(--ease) infinite;mix-blend-mode:soft-light}
+@keyframes sweep{0%,55%{transform:translateX(-60%)}100%{transform:translateX(60%)}}
+.hmini{position:absolute;right:-34px;bottom:-40px;width:40%;margin:0;z-index:4;border-radius:6px;overflow:hidden;border:1px solid rgba(255,255,255,.25);box-shadow:0 30px 60px -20px rgba(0,0,0,.7);transform:rotate(3deg);animation:float 7s ease-in-out infinite}
+.hmini img{width:100%;height:auto;aspect-ratio:1}
+@keyframes float{50%{transform:rotate(3deg) translateY(-10px)}}
+.seal{animation:none;left:-36px;bottom:60px;width:118px;height:118px}.seal svg{width:100%;height:100%;display:block}.seal .ring{transform-origin:60px 60px;animation:spin 26s linear infinite}
+.chip2{top:28px;right:-14px;z-index:4;color:#fff;letter-spacing:.04em;background:rgba(23,23,21,.62);border-color:rgba(255,200,87,.35)}
+.out{border-top:1px solid rgba(255,200,87,.15);border-bottom:1px solid rgba(255,200,87,.15)}.out span{margin:0 30px}.out:hover div{animation-play-state:paused}
+/* rail cards */
+.lc .ph img{transition:transform 1.4s var(--ease)}.lc:hover .ph img{transform:scale(1.07)}
+/* gallery: grade única e calor leve, só nas miniaturas */
+.gi{isolation:isolate}.gi img{filter:saturate(1.06) contrast(1.04) sepia(.06);transition:transform .9s var(--ease),filter .6s}
+.gi::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(255,200,87,.07),rgba(114,84,61,.10));mix-blend-mode:multiply;transition:opacity .6s}
+.gi:hover::after{opacity:0}.gi:hover img{filter:none}.gi .cap{z-index:2}
+.chip .cnt{display:inline-grid;place-items:center;min-width:22px;height:22px;margin-left:8px;padding:0 6px;border-radius:99px;background:rgba(23,23,21,.08);font-size:.72rem}.chip.on .cnt{background:rgba(255,255,255,.2)}
+/* lightbox enriquecido */
+.lb2{display:flex;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s var(--ease),visibility .45s;padding:24px 84px 104px;overflow-y:auto}
+.lb2.on{opacity:1;visibility:visible;pointer-events:auto}
+.lbf{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,320px);gap:clamp(24px,4vw,48px);align-items:center;width:100%;max-width:1120px;text-align:left;transform:scale(.97);transition:transform .5s var(--ease)}.lb2.on .lbf{transform:none}
+.lbm{display:grid;place-items:center;min-width:0}
+#lbi{max-height:76vh;opacity:0;transform:translateX(var(--dx,0)) scale(.985);transition:opacity .45s var(--ease),transform .55s var(--ease)}#lbi.in{opacity:1;transform:none}
+.lb2 figcaption.lbd{margin:0;opacity:1;font-size:1rem;display:grid;gap:12px;justify-items:start}
+.lbk{font:800 .7rem var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--y);padding:6px 12px;border-radius:99px;background:rgba(255,200,87,.14)}
+#lbc{font:500 clamp(1.5rem,2.6vw,2.1rem)/1.1 var(--serif);letter-spacing:-.02em}
+.lbt{opacity:.78;font-size:.95rem;line-height:1.6}.lbx{font-size:.82rem;font-weight:700;color:#EAE4D8;border-top:1px solid rgba(255,255,255,.14);padding-top:12px;width:100%}
+.lbx::before{content:"✦ ";color:var(--o)}.lbn{font-size:.8rem;opacity:.6;letter-spacing:.08em}
+.lb2 #lbw{margin-top:6px;min-height:52px;padding:0 28px}
+.lbs{position:absolute;left:0;right:0;bottom:16px;display:flex;gap:8px;justify-content:center;overflow-x:auto;padding:4px 16px;scrollbar-width:none}.lbs::-webkit-scrollbar{display:none}
+.lb2 .lbs button{position:static;flex:0 0 auto;width:52px;height:52px;border-radius:6px;padding:0;overflow:hidden;border:1.5px solid transparent;opacity:.5;transition:opacity .3s,border-color .3s;background:none}
+.lb2 .lbs button[aria-current],.lb2 .lbs button:hover{opacity:1;border-color:var(--y)}.lbs img{width:100%;height:100%;max-height:none;object-fit:cover;border-radius:0}
+/* localização */
+#local{background:var(--off)}.lcg{display:grid;grid-template-columns:1fr 1.05fr;gap:var(--s5);align-items:center}
+.lcp{margin:var(--s2) 0 var(--s4);color:#5b5247;max-width:520px;font-size:1.05rem}
+.lcl{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3) var(--s4);margin:0}.lcl div{border-top:1.5px solid rgba(23,23,21,.18);padding-top:14px}
+.lcl dt{font:800 .7rem var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#a24c15;margin-bottom:6px}.lcl dd{margin:0;font-weight:500}
+.lcl a{text-decoration:underline;text-underline-offset:3px;font-weight:700;display:inline-block;padding:4px 0}
+.lcm{position:relative;border-radius:6px;overflow:hidden;background:radial-gradient(70% 80% at 60% 40%,#4a392d,#171715);aspect-ratio:4/3.3;color:#fff}
+.lcm svg{position:absolute;inset:0;width:100%;height:100%}.lcm .sea{fill:rgba(255,200,87,.10)}.lcm .st path{fill:none;stroke:rgba(234,228,216,.13);stroke-width:1.4}
+.lcm .pin path{fill:url(#sg);fill:#F4A24A}.lcm .pl{fill:rgba(244,162,74,.35);transform-origin:200px 170px;animation:pulse 2.6s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.6);opacity:.9}100%{transform:scale(3.2);opacity:0}}
+.lcc{position:absolute;left:0;right:0;bottom:0;padding:var(--s3);display:grid;gap:6px;background:linear-gradient(transparent,rgba(23,23,21,.92) 38%)}
+.lcc strong{font:500 1.8rem var(--serif);letter-spacing:-.02em}.lcc span{opacity:.75;font-size:.9rem}
+.lcb{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.lcb .btn{flex:1 1 200px}
+.faq a{text-decoration:underline;text-underline-offset:3px;font-weight:700}
+/* rodapé */
+.fb .btn{margin-top:var(--s3)}.fsm{opacity:.7;font-size:.82rem;max-width:240px;margin-top:6px}
+.fin .top{font-weight:700;color:var(--bege)}.fin .top:hover{color:var(--y)}
+@media(max-width:860px){
+.hstage{margin:0 auto;width:100%;max-width:340px}.hmini{right:-10px;bottom:-30px;width:38%}.seal{left:-12px;bottom:40px;width:92px;height:92px}.chip2{right:-4px;top:18px}
+.lcg{grid-template-columns:1fr}.lcl{grid-template-columns:1fr}.lcm{aspect-ratio:4/5}.lcm svg{height:60%}
+.lb2{padding:60px 14px 92px;align-items:flex-start}.lbf{grid-template-columns:1fr;gap:16px;text-align:center}.lb2 figcaption.lbd{justify-items:center;gap:8px}
+#lbi{max-height:50vh}.lbt{font-size:.88rem}.lbs{display:none}.lb2 #lbw{width:100%}
+.fin{flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){.js .rv{opacity:1!important;transform:none!important}.hstage{transform:none!important}#lbi{opacity:1}}
 </style>
-<meta name="theme-color" content="#171715"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FurnitureStore", "@id": "https://artpinos.github.io/artpinos/#empresa", "name": "ART PINOS", "slogan": "Sua ideia vira madeira.", "description": "Estúdio de marcenaria em Fortaleza, especializado em pinus: móveis de pinus sob medida, móveis planejados, montagem, tábuas e peças artísticas, da peça exclusiva ao atacado.", "url": "https://artpinos.github.io/artpinos/", "logo": "https://artpinos.github.io/artpinos/icon-192.png", "image": "https://artpinos.github.io/artpinos/og.jpg", "telephone": "+5585988443183", "address": {"@type": "PostalAddress", "addressLocality": "Fortaleza", "addressRegion": "CE", "addressCountry": "BR"}, "areaServed": {"@type": "City", "name": "Fortaleza"}, "hasMap": "https://maps.app.goo.gl/hc62T4gMwU7dAPMc6", "contactPoint": {"@type": "ContactPoint", "telephone": "+5585988443183", "contactType": "customer service", "url": "https://wa.me/5585988443183", "availableLanguage": "pt-BR"}, "knowsAbout": ["Pinus", "Marcenaria", "Móveis sob medida", "Móveis planejados"], "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Móveis de pinus sob medida"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Móveis planejados"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Montagem de móveis"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Tábuas e presentes personalizados"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Peças artísticas e decorativas"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Cenários e projetos fotográficos"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Produção em grande quantidade (atacado)"}}], "sameAs": ["https://instagram.com/art_pinos"]}</script>
+<meta name="theme-color" content="#171715"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FurnitureStore", "@id": "https://artpinos.github.io/artpinos/#empresa", "name": "ART PINOS", "slogan": "Sua ideia vira madeira.", "description": "Estúdio de marcenaria em Fortaleza, especializado em pinus: móveis de pinus sob medida, móveis planejados, montagem, tábuas e peças artísticas, da peça exclusiva ao atacado.", "url": "https://artpinos.github.io/artpinos/", "logo": "https://artpinos.github.io/artpinos/icon-192.png", "image": "https://artpinos.github.io/artpinos/og.jpg", "telephone": "+5585988443183", "address": {"@type": "PostalAddress", "addressLocality": "Fortaleza", "addressRegion": "CE", "addressCountry": "BR"}, "areaServed": {"@type": "City", "name": "Fortaleza"}, "hasMap": "https://maps.app.goo.gl/hc62T4gMwU7dAPMc6", "contactPoint": {"@type": "ContactPoint", "telephone": "+5585988443183", "contactType": "customer service", "url": "https://wa.me/5585988443183", "availableLanguage": "pt-BR"}, "knowsAbout": ["Pinus", "Marcenaria", "Móveis sob medida", "Móveis planejados"], "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Móveis de pinus sob medida"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Móveis planejados"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Montagem de móveis"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Tábuas e presentes personalizados"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Peças artísticas e decorativas"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Cenários e projetos fotográficos"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Produção em grande quantidade (atacado)"}}], "sameAs": ["https://instagram.com/art_pinos"]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Vocês trabalham só com pinus?", "acceptedAnswer": {"@type": "Answer", "text": "Pinus é a nossa especialidade e prioridade. Também fazemos móveis planejados em outros materiais e a montagem. Conte o que você precisa e dizemos o melhor caminho."}}, {"@type": "Question", "name": "Quanto tempo leva para ficar pronto?", "acceptedAnswer": {"@type": "Answer", "text": "Depende do projeto: tamanho, acabamento e quantidade. Informamos o prazo na conversa, depois de entender o que você precisa."}}, {"@type": "Question", "name": "Como funciona o orçamento?", "acceptedAnswer": {"@type": "Answer", "text": "Você conta a ideia e as medidas, e nós avaliamos o projeto e respondemos pelo WhatsApp. Cada peça é única, então o valor é calculado caso a caso."}}, {"@type": "Question", "name": "Posso mandar uma foto ou desenho de referência?", "acceptedAnswer": {"@type": "Answer", "text": "Pode. Fotos, desenhos e medidas ajudam bastante. Envie pelo WhatsApp depois de preencher o pedido."}}, {"@type": "Question", "name": "Vocês fazem pedidos em grande quantidade?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Quantidades e condições do atacado são combinadas por projeto."}}, {"@type": "Question", "name": "E a entrega?", "acceptedAnswer": {"@type": "Answer", "text": "É combinada por projeto, conforme o local e o tamanho da peça."}}, {"@type": "Question", "name": "Vocês fazem montagem de móveis?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Também fazemos móveis planejados em outros materiais e a montagem, então você resolve tudo no mesmo lugar."}}, {"@type": "Question", "name": "Atendem arquitetos, designers e decoradores?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Somos parceiros de fabricação para projetos personalizados: você desenha, a ART PINOS produz. Atendemos também lojas, restaurantes e eventos."}}, {"@type": "Question", "name": "Posso ver como a peça vai ficar antes de pedir?", "acceptedAnswer": {"@type": "Answer", "text": "Pode montar uma simulação no configurador 3D e enviar para a gente pelo WhatsApp. É uma visualização ilustrativa: medidas, materiais e acabamento finais são confirmados no orçamento."}}, {"@type": "Question", "name": "Onde fica a ART PINOS?", "acceptedAnswer": {"@type": "Answer", "text": "Somos um estúdio de marcenaria em Fortaleza, CE. A localização está no Google Maps, e o atendimento é direto pelo WhatsApp."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#linhas">Ir para o conteúdo</a>
@@ -275,18 +348,22 @@ button.btn{background:transparent;font-family:var(--sans)}button.btn-p{backgroun
 <nav class="menu" aria-label="Principal"><a href="#linhas">O que fazemos</a><a href="#galeria">Portfólio</a><a href="#medida">Monte em 3D</a><a href="#parceria">Profissionais</a><a class="btn btn-p" data-wa="orcamento">Pedir orçamento</a></nav>
 <button class="burger" id="bg" aria-label="Abrir menu" aria-expanded="false"><i></i><i></i></button>
 </div></header>
-<main><section class="hero" id="inicio"><canvas id="grain" aria-hidden="true"></canvas><div class="wrap">
+<main><section class="hero" id="inicio"><canvas id="grain" aria-hidden="true"></canvas><div class="glow" aria-hidden="true"></div><div class="wrap">
 <div><p class="loc">Estúdio de marcenaria em Fortaleza, especializado em pinus</p>
 <h1><span class="w"><i style="--d:0">Madeira</i></span> <span class="w"><i style="--d:1">com</i></span> <span class="w"><i style="--d:2">assinatura,</i></span> <span class="w"><i style="--d:3">feita</i></span> <span class="w"><i style="--d:4">só</i></span> <span class="w"><i style="--d:5">para</i></span> <span class="w"><i style="--d:6">você.</i></span></h1>
 <p class="sub">Móveis, tábuas e objetos desenhados com você e fabricados com cuidado artesanal. Do exemplar único à produção em escala para arquitetos e empresas.</p>
 <div class="cta-row"><a class="btn btn-p" data-wa="projeto">Solicitar orçamento</a><a class="btn btn-o" href="#galeria">Ver o portfólio</a></div><p class="micro">Atendimento direto pelo WhatsApp.</p></div>
-<div style="position:relative"><div class="tilt" id="tilt"></div>
+<div class="hstage" id="hstage"><div class="tilt" id="tilt"></div>
+<figure class="hmini"><img src="img/tab_frios.webp" alt="Tábua de pinus com cabo servindo canapés numa mesa de frios" width="780" height="780" decoding="async"></figure>
+<div class="seal" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC857"/><stop offset="1" stop-color="#FF9A4D"/></linearGradient><path id="sp" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0"/></defs><circle cx="60" cy="60" r="59" fill="url(#sg)"/><g class="ring"><text font-size="9.4" font-weight="800" fill="#171715" font-family="Manrope,system-ui,sans-serif"><textPath href="#sp" textLength="276" lengthAdjust="spacing">SUSTENTABILIDADE E A ARTE EM PINUS ✦ </textPath></text></g><g fill="none" stroke="#171715" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M60 38 75 74H45Z"/><path d="M60 50v34M60 60l5-5M60 67l-5-5"/></g></svg></div>
+<span class="chip2">Feito em Fortaleza, CE</span>
 </div>
 </div></section>
 <div class="facts"><div class="wrap"><p>Projetos sob medida</p><p>Móveis e peças em pinus</p><p>Móveis planejados e montagem</p><p>Produção para empresas e eventos</p></div></div>
-<section id="linhas" style="padding-bottom:clamp(44px,6vw,64px)"><div class="wrap"><div class="head rv"><h2>Peças feitas sob medida, do pinus ao planejado.</h2><p>Cada linha nasce de uma conversa. Deslize, escolha a que mais combina com o seu projeto e conte o que você imagina.</p></div><div class="filters" id="rc"></div></div>
+<section id="linhas" style="padding-bottom:var(--s5)"><div class="wrap"><div class="head rv"><h2>Peças feitas sob medida, do pinus ao planejado.</h2><p>Cada linha nasce de uma conversa. Deslize, escolha a que mais combina com o seu projeto e conte o que você imagina.</p></div><div class="filters" id="rc"></div></div>
 <div class="rail" id="rail"></div>
 <div class="arrows"><button id="pv" aria-label="Anterior">←</button><button id="nx" aria-label="Próximo">→</button></div></section>
+<div class="out" aria-hidden="true"><div><span>Sua ideia vira madeira</span>✦<span>Sustentabilidade e a arte em pinus</span>✦<span>Projetos sob medida</span>✦<span>Do pinus ao planejado</span>✦<span>Sua ideia vira madeira</span>✦<span>Sustentabilidade e a arte em pinus</span>✦<span>Projetos sob medida</span>✦<span>Do pinus ao planejado</span>✦</div></div>
 <section id="galeria" style="background:var(--bege)"><div class="wrap"><div class="head"><h2>Feito pela ART PINOS.</h2><p>Peças reais da nossa marcenaria: tábuas, objetos e móveis. Toque em uma foto para ver os detalhes.</p></div>
 <div class="filters" id="gf"></div><div class="gal2" id="gal"></div><p class="galcta"><a class="btn btn-d" data-wa="x" data-m="Olá! Vi as peças do portfólio no site da ART PINOS e quero uma peça assim. Posso enviar a foto da que mais gostei?">Quero uma peça assim</a></p></div></section>
 <section class="dk" id="medida"><div class="wrap"><div class="head"><h2>Monte sua peça em 3D.</h2><p>Escolha um modelo, experimente medidas, acabamentos, cor de parede e luz, e veja sua ideia ganhar forma. Depois, envie para a ART PINOS pelo WhatsApp.</p></div>
@@ -308,7 +385,7 @@ button.btn{background:transparent;font-family:var(--sans)}button.btn-p{backgroun
 <ul><li>Tábuas e peças em escala</li><li>Kits para eventos e presentes corporativos</li><li>Pedidos recorrentes</li><li>Proposta personalizada</li></ul>
 <a class="btn btn-d" data-wa="atacado">Pedir proposta de atacado</a></div>
 </div></div></section>
-<section class="dk" id="parceria" style="padding:clamp(60px,8vw,88px) 0"><div class="wrap band"><div><h2 style="font-size:clamp(1.9rem,4.5vw,3rem)">Arquitetos, designers de interiores e decoradores</h2><p style="margin-top:12px;opacity:.78;max-width:600px">Somos parceiros de fabricação para projetos personalizados: você desenha, a ART PINOS produz. Atendemos também lojas, restaurantes e eventos, com kits e presentes corporativos em quantidade.</p></div><a class="btn btn-p" data-wa="x" data-m="Olá! Conheci a ART PINOS pelo site e sou arquiteto(a), decorador(a) ou lojista e gostaria de conversar sobre uma parceria.">Falar sobre parceria</a></div></section>
+<section class="dk" id="parceria" style="padding:var(--s5) 0"><div class="wrap band"><div><h2 style="font-size:clamp(1.9rem,4.5vw,3rem)">Arquitetos, designers de interiores e decoradores</h2><p style="margin-top:12px;opacity:.78;max-width:600px">Somos parceiros de fabricação para projetos personalizados: você desenha, a ART PINOS produz. Atendemos também lojas, restaurantes e eventos, com kits e presentes corporativos em quantidade.</p></div><a class="btn btn-p" data-wa="x" data-m="Olá! Conheci a ART PINOS pelo site e sou arquiteto(a), decorador(a) ou lojista e gostaria de conversar sobre uma parceria.">Falar sobre parceria</a></div></section>
 <section id="processo"><div class="wrap">
 <div class="head rv"><h2>Da sua ideia até a peça pronta.</h2><p>Prazo e valores mudam de projeto para projeto, por isso tudo começa pela conversa.</p></div>
 <div class="stack">
@@ -326,13 +403,17 @@ button.btn{background:transparent;font-family:var(--sans)}button.btn-p{backgroun
 <div><h3>Personalização</h3><p>Projetos que respeitam suas ideias.</p></div>
 <div><h3>Cuidado</h3><p>Atenção aos detalhes em cada peça.</p></div>
 </div></div></section>
-<section id="duvidas" style="padding-bottom:clamp(52px,7vw,80px)"><div class="wrap"><div class="head"><h2>Dúvidas frequentes</h2></div><div class="faq">
+<section id="duvidas"><div class="wrap"><div class="head"><h2>Dúvidas frequentes</h2></div><div class="faq">
 <details><summary>Vocês trabalham só com pinus?</summary><p>Pinus é a nossa especialidade e prioridade. Também fazemos móveis planejados em outros materiais e a montagem. Conte o que você precisa e dizemos o melhor caminho.</p></details>
 <details><summary>Quanto tempo leva para ficar pronto?</summary><p>Depende do projeto: tamanho, acabamento e quantidade. Informamos o prazo na conversa, depois de entender o que você precisa.</p></details>
 <details><summary>Como funciona o orçamento?</summary><p>Você conta a ideia e as medidas, e nós avaliamos o projeto e respondemos pelo WhatsApp. Cada peça é única, então o valor é calculado caso a caso.</p></details>
 <details><summary>Posso mandar uma foto ou desenho de referência?</summary><p>Pode. Fotos, desenhos e medidas ajudam bastante. Envie pelo WhatsApp depois de preencher o pedido.</p></details>
 <details><summary>Vocês fazem pedidos em grande quantidade?</summary><p>Sim. Quantidades e condições do atacado são combinadas por projeto.</p></details>
 <details><summary>E a entrega?</summary><p>É combinada por projeto, conforme o local e o tamanho da peça.</p></details>
+<details><summary>Vocês fazem montagem de móveis?</summary><p>Sim. Também fazemos móveis planejados em outros materiais e a montagem, então você resolve tudo no mesmo lugar.</p></details>
+<details><summary>Atendem arquitetos, designers e decoradores?</summary><p>Sim. Somos parceiros de fabricação para projetos personalizados: você desenha, a ART PINOS produz. Atendemos também lojas, restaurantes e eventos.</p></details>
+<details><summary>Posso ver como a peça vai ficar antes de pedir?</summary><p>Pode montar uma simulação no <a href="#medida">configurador 3D</a> e enviar para a gente pelo WhatsApp. É uma visualização ilustrativa: medidas, materiais e acabamento finais são confirmados no orçamento.</p></details>
+<details><summary>Onde fica a ART PINOS?</summary><p>Somos um estúdio de marcenaria em Fortaleza, CE. A localização está no <a class="mpl" target="_blank" rel="noopener">Google Maps</a>, e o atendimento é direto pelo WhatsApp.</p></details>
 </div></div></section>
 <section id="orcamento" style="background:var(--bege)"><div class="wrap"><div class="head"><h2>Conte sua ideia.</h2><p>Quanto mais detalhes, mais preciso o orçamento. Ao enviar, o WhatsApp abre com o seu pedido já escrito e você conversa direto com a ART PINOS.</p></div>
 <form id="bf" class="bf"><label>Seu nome<input name="n" autocomplete="name"></label>
@@ -343,6 +424,17 @@ button.btn{background:transparent;font-family:var(--sans)}button.btn-p{backgroun
 <label class="full">Medidas aproximadas<input name="m" id="fm" placeholder="Ex.: 120 cm de largura por 150 cm de altura"></label>
 <label class="full">Detalhes da ideia<textarea name="d" id="fdt" rows="4" placeholder="Onde vai ficar, cor ou acabamento desejado, referências..."></textarea></label>
 <button class="btn btn-d full" type="submit">Enviar pedido pelo WhatsApp</button><p class="note full" style="color:#5b5247">Seus dados são usados apenas para atender o seu pedido pelo WhatsApp.</p><p class="note full" id="fst" aria-live="polite" style="color:#5b5247"></p></form></div></section>
+<section id="local"><div class="wrap lcg">
+<div class="lct"><h2>Onde a ART PINOS está.</h2><p class="lcp">Um estúdio de marcenaria em Fortaleza, CE, especializado em pinus. O atendimento é direto pelo WhatsApp, e a entrega ou montagem são combinadas com você em cada projeto.</p>
+<dl class="lcl">
+<div><dt>Onde</dt><dd>Fortaleza, CE<br><a class="mpl" target="_blank" rel="noopener">Ver no Google Maps</a></dd></div>
+<div><dt>Atendimento</dt><dd>Direto pelo WhatsApp<br><a data-wa="geral">(85) 98844-3183</a></dd></div>
+<div><dt>Entrega e montagem</dt><dd>Combinadas por projeto, conforme o local e o tamanho da peça</dd></div>
+<div><dt>Instagram</dt><dd><a class="igl" target="_blank" rel="noopener">@art_pinos</a></dd></div>
+</dl></div>
+<div class="lcm"><svg viewBox="0 0 400 300" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><path class="sea" d="M0 0H400V70C340 96 300 58 240 80S130 118 70 92 10 80 0 86Z"/><g class="st"><path d="M0 150H400M0 210H400M0 260H400M60 70V300M150 90V300M250 80V300M340 70V300M0 120C120 140 260 110 400 160M30 300C120 220 200 230 380 120"/></g><g class="pin"><circle class="pl" cx="200" cy="170" r="16"/><path d="M200 128c-17 0-30 13-30 29 0 22 30 47 30 47s30-25 30-47c0-16-13-29-30-29z"/><circle cx="200" cy="157" r="10" fill="#171715"/></g></svg>
+<div class="lcc"><strong>Fortaleza · CE</strong><span>Estúdio de marcenaria especializado em pinus</span><div class="lcb"><a class="btn btn-p mpl" target="_blank" rel="noopener">Abrir no Google Maps</a><a class="btn btn-o" data-wa="x" data-m="Olá! Conheci a ART PINOS pelo site e gostaria de saber como receber uma peça aqui onde eu moro.">Perguntar sobre entrega</a></div></div></div>
+</div></section>
 <section class="final" id="contato"><div class="wrap"><div class="fbox rv">
 <h2>Prefere falar direto?</h2>
 <p>Fale com a ART PINOS e descubra como transformar sua ideia em uma peça de madeira feita especialmente para você.</p>
@@ -352,14 +444,14 @@ button.btn{background:transparent;font-family:var(--sans)}button.btn-p{backgroun
 </main>
 <footer><div class="wrap">
 <div class="fg">
-<div><img src="img/logo.webp" alt="Logo ART PINOS" width="68" height="68"><p style="max-width:320px">Móveis e peças em pinus, móveis planejados sob medida e montagem. Sustentabilidade e a arte em pinus.</p></div>
-<div><h3>Navegação</h3><ul><li><a href="#inicio">Início</a></li><li><a href="#linhas">O que criamos</a></li><li><a href="#modos">Exclusivo e atacado</a></li><li><a href="#processo">Como funciona</a></li></ul></div>
+<div class="fb"><img src="img/logo.webp" alt="Logo ART PINOS" width="68" height="68" loading="lazy"><p style="max-width:320px">Móveis e peças em pinus, móveis planejados sob medida e montagem. Sustentabilidade e a arte em pinus.</p><a class="btn btn-p" data-wa="orcamento">Pedir orçamento</a></div>
+<div><h3>Navegação</h3><ul><li><a href="#inicio">Início</a></li><li><a href="#linhas">O que criamos</a></li><li><a href="#galeria">Portfólio</a></li><li><a href="#medida">Monte em 3D</a></li><li><a href="#modos">Exclusivo e atacado</a></li><li><a href="#parceria">Profissionais</a></li><li><a href="#processo">Como funciona</a></li><li><a href="#duvidas">Dúvidas</a></li><li><a href="#orcamento">Pedir orçamento</a></li></ul></div>
 <div><h3>Linhas</h3><ul id="fcats"></ul></div>
-<div><h3>Contato</h3><ul><li><a data-wa="geral">WhatsApp: (85) 98844-3183</a></li><li><a id="ig2" target="_blank" rel="noopener">Instagram</a></li><li><a id="mp2" target="_blank" rel="noopener">Google Maps</a></li><li>Fortaleza, CE</li></ul></div>
+<div><h3>Contato</h3><ul><li><a data-wa="geral">WhatsApp: (85) 98844-3183</a></li><li><a id="ig2" target="_blank" rel="noopener">Instagram @art_pinos</a></li><li><a id="mp2" target="_blank" rel="noopener">Google Maps</a></li><li>Fortaleza, CE</li><li class="fsm">Atendimento direto pelo WhatsApp. Entrega e montagem combinadas por projeto.</li></ul></div>
 </div>
-<div class="fin"><span>© <span id="yr"></span> ART PINOS. Todos os direitos reservados.</span><span>ART PINOS — Sua ideia vira madeira.</span></div>
+<div class="fin"><span>© <span id="yr"></span> ART PINOS. Todos os direitos reservados.</span><span>ART PINOS — Sua ideia vira madeira.</span><a href="#inicio" class="top">Voltar ao topo ↑</a></div>
 </div></footer>
-<div class="lb2" id="lb2" role="dialog" aria-modal="true" aria-label="Foto ampliada"><button class="x" aria-label="Fechar">×</button><button class="pv" aria-label="Foto anterior">←</button><figure><img id="lbi" alt=""><figcaption id="lbc"></figcaption><a class="btn btn-p" id="lbw" data-wa="projeto" target="_blank" rel="noopener">Quero uma peça assim</a></figure><button class="nx" aria-label="Próxima foto">→</button></div>
+<div class="lb2" id="lb2" role="dialog" aria-modal="true" aria-label="Foto ampliada"><button class="x" aria-label="Fechar">×</button><button class="pv" aria-label="Foto anterior">←</button><figure class="lbf"><div class="lbm"><img id="lbi" alt=""></div><figcaption class="lbd"><span class="lbk" id="lbk"></span><strong id="lbc"></strong><span class="lbt" id="lbt"></span><span class="lbx" id="lbx"></span><a class="btn btn-p" id="lbw" data-wa="projeto" target="_blank" rel="noopener">Quero uma peça assim</a><span class="lbn" id="lbn"></span></figcaption></figure><button class="nx" aria-label="Próxima foto">→</button><div class="lbs" id="lbs" aria-label="Miniaturas"></div></div>
 <script>/* Fotos embutidas — não precisa mexer aqui */
 const IMG={"apar": "img/apar.webp", "coz": "img/coz.webp", "hero": "img/hero.webp", "rack": "img/rack.webp", "copa": "img/copa.webp", "closet": "img/closet.webp", "comoda": "img/comoda.webp", "guarda": "img/guarda.webp", "console": "img/console.webp", "tab_prato": "img/tab_prato.webp", "tab_mesa": "img/tab_mesa.webp", "coelho": "img/coelho.webp", "tab_hex": "img/tab_hex.webp", "tab_frios": "img/tab_frios.webp", "coracoes": "img/coracoes.webp", "tab_pb": "img/tab_pb.webp", "tab_oval": "img/tab_oval.webp", "tab_bolo": "img/tab_bolo.webp", "tab_puzzle": "img/tab_puzzle.webp"};
 const IMS={"apar": [700, 684], "coz": [700, 510], "hero": [860, 1060], "rack": [700, 523], "copa": [700, 915], "closet": [700, 853], "comoda": [700, 708], "guarda": [700, 926], "console": [860, 1063], "tab_prato": [780, 768], "tab_mesa": [780, 774], "coelho": [780, 966], "tab_hex": [780, 772], "tab_frios": [780, 780], "coracoes": [780, 772], "tab_pb": [780, 770], "tab_oval": [780, 780], "tab_bolo": [780, 581], "tab_puzzle": [780, 747]};</script>
@@ -414,9 +506,10 @@ const railHTML=L=>L.map((c,i)=>`<a class="lc" data-wa="x" data-m="Olá! Conheci 
 function showRail(f){$("#rail").innerHTML=railHTML(f==="all"?LINES:LINES.filter(c=>c.m===f));bindWa();rail.scrollTo({left:0})}
 $("#rc").innerHTML=[["all","Todos"],["pinus","Em pinus"],["plan","Planejados e outros"]].map(([k,n],i)=>`<button class="chip${i?"":" on"}" data-k="${k}">${n}</button>`).join("");
 $("#rc").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;document.querySelectorAll("#rc .chip").forEach(x=>x.classList.toggle("on",x===b));showRail(b.dataset.k)});
-$("#fcats").innerHTML=LINES.slice(0,6).map(c=>`<li><a href="#linhas">${c.name}</a></li>`).join("");
+$("#fcats").innerHTML=LINES.slice(0,7).map(c=>`<li><a href="#linhas">${c.name}</a></li>`).join("")+`<li><a href="#linhas">Ver todas as linhas →</a></li>`;
 const bindWa=()=>document.querySelectorAll("[data-wa]").forEach(a=>{a.href=wa(a.dataset.m||CONFIG.msgs[a.dataset.wa]);a.target="_blank";a.rel="noopener"});
 const rail=$("#rail");showRail("all");
+document.querySelectorAll(".mpl").forEach(a=>a.href=CONFIG.maps);document.querySelectorAll(".igl").forEach(a=>a.href=CONFIG.instagram);
 [["#ig",CONFIG.instagram],["#ig2",CONFIG.instagram],["#mp",CONFIG.maps],["#mp2",CONFIG.maps]].forEach(([id,u])=>{const a=$(id);if(u)a.href=u;else(a.closest("li")||a).style.display="none"});
 const hd=$("#hd"),bg=$("#bg"),pg=$("#pg");
 const fab=$("#fab");let inF=0;const sc=()=>{fab.classList.toggle("off",scrollY<520||inF);hd.classList.toggle("solid",scrollY>40);pg.style.width=(scrollY/(document.documentElement.scrollHeight-innerHeight)*100)+"%"};addEventListener("scroll",sc,{passive:true});sc();
@@ -473,27 +566,34 @@ const GA=[
  ["tab","tab_oval","Tábua oval com mini panelas","Tábua oval de pinus com duas mini panelas brancas, em mesa posta com pratos terracota"],
  ["tab","tab_puzzle","Tábua em formato de quebra-cabeça","Tábua de pinus em formato de peça de quebra-cabeça servindo uma torta"],
  ["tab","tab_prato","Tábua com petisco sobre prato","Tábua individual de pinus com cabo, com petiscos, sobre prato em mesa posta"],
- ["dec","tab_hex","Tábua com suporte hexagonal de pinus","Tábua de pinus com cabo sobre jogo americano azul e branco com talheres; ao fundo, um pote sobre suporte hexagonal de madeira"],
+ ["tab","tab_hex","Tábua com cabo sobre jogo americano","Tábua de pinus com cabo sobre jogo americano azul e branco com talheres; ao fundo, um pote sobre suporte hexagonal de madeira"],
  ["mov","closet","Closet planejado com gavetas e cabideiros","Closet planejado branco com cabideiros, nichos e gavetas"],
  ["mov","coz","Balcão de cozinha com gavetas","Balcão de cozinha planejado com portas e gavetas amadeiradas e pia de inox"]
-].map(([k,i,c,a])=>({k,i,c,a}));
+].map(([k,i,c,a])=>({k,i,c,a,t:["copa","closet","coz"].includes(i)?"Móvel planejado":i==="console"?"Pinus e estrutura de metal preto":"Em pinus"}));
+const GK={tab:"Tábuas e mesa posta",dec:"Peças decorativas",mov:"Móveis"};
 /* Fora da vitrine (arquivos mantidos em img/; para voltar, mova a linha para a lista acima):
  ["mov","rack","Rack de pinus com portas"]          -> fundo com borrão/mancha na parede e porta aberta caída; a foto continua no card "Racks" das linhas.
  ["mov","guarda","Guarda-roupa de seis portas"]     -> foto escura, com roupa de cama e parede manchada no canto; continua no card "Armários".
  ["tab","tab_mesa","Mesa posta com tábuas individuais"] -> repete a mesma mesa posta ("Porque Ele vive!") da foto tab_prato, que mostra a peça mais de perto. */
 let GL=GA,gi=0;
-function showGal(f){GL=f==="all"?GA:GA.filter(g=>g.k===f);$("#gal").innerHTML=GL.map((g,n)=>`<button class="gi" data-n="${n}" aria-label="Ampliar: ${g.c}"><img src="${IMG[g.i]}" alt="${g.a}" width="${IMS[g.i][0]}" height="${IMS[g.i][1]}" loading="lazy" decoding="async"><span class="cap" aria-hidden="true">${g.c}</span></button>`).join("")}
-$("#gf").innerHTML=[["all","Todas"],["tab","Tábuas e mesa posta"],["dec","Peças decorativas"],["mov","Móveis"]].map(([k,n],i)=>`<button class="chip${i?"":" on"}" data-k="${k}">${n}</button>`).join("");
+function showGal(f){GL=f==="all"?GA:GA.filter(g=>g.k===f);$("#gal").innerHTML=GL.map((g,n)=>`<button class="gi" data-n="${n}" aria-label="Ampliar: ${g.c}"><img src="${IMG[g.i]}" alt="${g.a}" width="${IMS[g.i][0]}" height="${IMS[g.i][1]}" loading="lazy" decoding="async"><span class="cap" aria-hidden="true">${g.c}</span></button>`).join("");window.reveal&&reveal(document.querySelectorAll("#gal .gi"),6)}
+$("#gf").innerHTML=[["all","Todas"],["tab",GK.tab],["dec",GK.dec],["mov",GK.mov]].map(([k,n],i)=>`<button class="chip${i?"":" on"}" data-k="${k}">${n}<span class="cnt">${k==="all"?GA.length:GA.filter(g=>g.k===k).length}</span></button>`).join("");
 $("#gf").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;document.querySelectorAll("#gf .chip").forEach(x=>x.classList.toggle("on",x===b));showGal(b.dataset.k)});
 showGal("all");
 const lb=$("#lb2");let from=null;
-function openL(n){gi=(n+GL.length)%GL.length;$("#lbi").src=IMG[GL[gi].i];$("#lbi").alt=GL[gi].a;$("#lbc").textContent=GL[gi].c+" ("+(gi+1)+"/"+GL.length+")";$("#lbw").href=wa("Olá! Vi no portfólio do site da ART PINOS a peça \""+GL[gi].c+"\" e quero uma peça assim.")}
+function openL(n,dir){gi=(n+GL.length)%GL.length;const g=GL[gi],im=$("#lbi");im.classList.remove("in");im.style.setProperty("--dx",(dir||0)*24+"px");
+ requestAnimationFrame(()=>{im.onload=()=>im.classList.add("in");im.src=IMG[g.i];im.alt=g.a;if(im.complete)im.classList.add("in")});
+ $("#lbk").textContent=GK[g.k];$("#lbc").textContent=g.c;$("#lbt").textContent=g.a.toLowerCase().startsWith(g.c.toLowerCase())&&g.a.length-g.c.length<25?"":g.a+".";$("#lbx").textContent=g.t;$("#lbn").textContent=(gi+1)+" / "+GL.length;
+ $("#lbw").href=wa("Olá! Vi no portfólio do site da ART PINOS a peça \""+g.c+"\" e quero uma peça assim.");
+ $("#lbs").innerHTML=GL.map((x,k)=>`<button type="button" data-n="${k}" aria-label="${x.c}"${k===gi?' aria-current="true"':""}><img src="${IMG[x.i]}" alt="" loading="lazy" decoding="async"></button>`).join("");
+ const cur=$("#lbs [aria-current]");cur&&cur.scrollIntoView({block:"nearest",inline:"center"})}
 $("#gal").addEventListener("click",e=>{const b=e.target.closest(".gi");if(!b)return;from=b;openL(+b.dataset.n);lb.classList.add("on");document.body.style.overflow="hidden";lb.querySelector(".x").focus()});
 function closeL(){lb.classList.remove("on");document.body.style.overflow="";from&&from.focus()}
-lb.querySelector(".x").onclick=closeL;lb.querySelector(".pv").onclick=()=>openL(gi-1);lb.querySelector(".nx").onclick=()=>openL(gi+1);
+lb.querySelector(".x").onclick=closeL;lb.querySelector(".pv").onclick=()=>openL(gi-1,-1);lb.querySelector(".nx").onclick=()=>openL(gi+1,1);$("#lbs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)openL(+b.dataset.n,+b.dataset.n>gi?1:-1)});
 lb.addEventListener("click",e=>{if(e.target===lb)closeL()});
-addEventListener("keydown",e=>{if(!lb.classList.contains("on"))return;if(e.key==="Escape")closeL();if(e.key==="ArrowLeft")openL(gi-1);if(e.key==="ArrowRight")openL(gi+1)});
-let tx=0;lb.addEventListener("touchstart",e=>tx=e.touches[0].clientX,{passive:true});lb.addEventListener("touchend",e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)openL(gi+(d<0?1:-1))});
+addEventListener("keydown",e=>{if(!lb.classList.contains("on"))return;if(e.key==="Escape")closeL();if(e.key==="ArrowLeft")openL(gi-1,-1);if(e.key==="ArrowRight")openL(gi+1,1);
+ if(e.key==="Tab"){const f=[...lb.querySelectorAll("button,a[href]")].filter(x=>x.offsetParent);const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+let tx=0;lb.addEventListener("touchstart",e=>tx=e.touches[0].clientX,{passive:true});lb.addEventListener("touchend",e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)openL(gi+(d<0?1:-1),d<0?1:-1)});
 const lk=[...document.querySelectorAll('.menu a[href^="#"]')];
 const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)lk.forEach(a=>a.classList.toggle("act",a.getAttribute("href")==="#"+e.target.id))}),{rootMargin:"-45% 0px -50% 0px"});
 document.querySelectorAll("section[id]").forEach(x=>spy.observe(x));
@@ -701,6 +801,17 @@ function load3(){if(load3.d)return;load3.d=1;const ng=$("#nogl"),cc=document.que
 new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();load3()}},{rootMargin:"900px"}).observe($("#medida"));
 
 
+/* ===== Rodada 2: movimento (desligado para quem pede movimento reduzido) ===== */
+(()=>{const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
+ const ro=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");ro.unobserve(x.target)}}),{threshold:.08,rootMargin:"0px 0px -6% 0px"});
+ window.reveal=(els,mod=4)=>[...els].forEach((el,i)=>{el.classList.add("rv");el.style.setProperty("--rd",i%mod);if(RM)el.classList.add("in");else ro.observe(el)});
+ document.querySelectorAll(".duo.rv,.stats.rv").forEach(x=>{x.classList.remove("rv");x.classList.add("in")});
+ [["main .head",1],[".facts p",4],[".duo>div",2],[".stats>div",3],["#parceria .band>*",2],[".stack .sc",1],[".faq details",6],[".bf",1],[".lct",1],[".lcm",1],[".fg>div",4],[".cfg>*",2],["#rail .lc",4]].forEach(([s,m])=>reveal(document.querySelectorAll(s),m));
+ reveal(document.querySelectorAll("#gal .gi"),6);
+ const oldRail=showRail;showRail=f=>{oldRail(f);reveal(document.querySelectorAll("#rail .lc"),4)};
+ document.querySelectorAll(".faq details").forEach(d=>d.addEventListener("toggle",()=>{if(d.open&&!RM){const p=d.querySelector("p");p.animate([{opacity:0,transform:"translateY(-8px)"},{opacity:1,transform:"none"}],{duration:420,easing:"cubic-bezier(.2,.7,.2,1)"})}}));
+ if(!RM){const st=$("#hstage");let tk=0;addEventListener("scroll",()=>{if(tk)return;tk=1;requestAnimationFrame(()=>{tk=0;const y=Math.min(scrollY,900);st.style.transform=`translate3d(0,${y*.08}px,0)`})},{passive:true})}
+})();
 /* ===== Acessibilidade (prévia): estado dos botões de escolha anunciado a leitores de tela; Esc fecha o menu ===== */
 (()=>{const sync=el=>{if(el.matches("button.chip,button.mc,button.sw,.views button"))el.setAttribute("aria-pressed",el.classList.contains("on"))};
  document.querySelectorAll(".chip,.mc,.sw,.views button").forEach(sync);
