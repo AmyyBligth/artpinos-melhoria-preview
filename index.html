@@ -115,7 +115,6 @@ section{padding:70px 0}.burger{display:block}
 .cta-row .btn{width:100%}.sc{flex-direction:column;align-items:flex-start;gap:6px}.stack .sc{top:calc(84px + var(--i)*12px)}
 .arrows{display:none}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}.w>i,.w>em{transform:none}}
 
 h1,h2,h3{font-weight:500;letter-spacing:-.02em}
 h1{line-height:.98}
@@ -266,77 +265,240 @@ button.btn{background:transparent;font-family:var(--sans)}button.btn-p{backgroun
 .duo ul{margin-bottom:32px}
 @media(max-width:860px){.menu{visibility:hidden}.open .menu{visibility:visible}}
 
-/* ===== Rodada 2: escala de espaçamento, hero, galeria, movimento, localização, rodapé ===== */
-:root{--s1:8px;--s2:16px;--s3:24px;--s4:clamp(32px,4vw,48px);--s5:clamp(56px,7vw,88px);--s6:clamp(80px,10vw,128px);--ease:cubic-bezier(.2,.7,.2,1)}
-section{padding:var(--s6) 0}.head{margin-bottom:var(--s4)}.final{padding:var(--s2) 0 var(--s6)}
-.filters{margin:var(--s3) 0 var(--s4)}#gf{margin-bottom:var(--s4)}#rc{margin-bottom:var(--s3)}
-.duo{gap:var(--s3)}.stats{margin-top:var(--s5);gap:var(--s3)}.galcta{margin-top:var(--s4)}
-.btn{min-height:52px;padding:0 30px;gap:10px;letter-spacing:.01em}.menu .btn{min-height:44px;padding:0 22px}
-.btn-p{position:relative;overflow:hidden;isolation:isolate}.btn-p::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.5) 50%,transparent 70%);transform:translateX(-130%);transition:transform .9s var(--ease)}.btn-p:hover::after{transform:translateX(130%)}
-.btn-d,.btn-o{transition:background .35s,color .35s,transform .35s,border-color .35s}.btn-d:hover,.btn-o:hover{transform:translateY(-2px)}
-.js .rv{opacity:0;transform:translateY(28px);transition:opacity .95s var(--ease),transform .95s var(--ease);transition-delay:calc(var(--rd,0)*90ms)}.js .rv.in{opacity:1;transform:none}
-.js .stack .sc.rv{transform:translateY(40px) scale(.98)}.js .stack .sc.rv.in{transform:none}
-/* hero */
-.glow{position:absolute;inset:-20%;z-index:0;pointer-events:none;background:conic-gradient(from 0deg at 68% 42%,transparent 0deg,rgba(255,200,87,.10) 40deg,transparent 90deg,rgba(255,154,77,.12) 200deg,transparent 260deg);animation:spin 60s linear infinite;mix-blend-mode:screen}
-.hstage{position:relative;will-change:transform}
-.tilt{box-shadow:0 60px 100px -40px rgba(255,154,77,.55),0 0 0 1px rgba(255,255,255,.06)}
-.tilt>img.ph0{animation:kb 22s ease-in-out infinite alternate;transform-origin:60% 40%}
-@keyframes kb{from{transform:scale(1)}to{transform:scale(1.08) translate(-1.5%,1%)}}
-.tilt::before{content:"";position:absolute;inset:-40%;z-index:2;pointer-events:none;background:linear-gradient(115deg,transparent 42%,rgba(255,236,200,.28) 50%,transparent 58%);animation:sweep 9s var(--ease) infinite;mix-blend-mode:soft-light}
-@keyframes sweep{0%,55%{transform:translateX(-60%)}100%{transform:translateX(60%)}}
-.hmini{position:absolute;right:-34px;bottom:-40px;width:40%;margin:0;z-index:4;border-radius:6px;overflow:hidden;border:1px solid rgba(255,255,255,.25);box-shadow:0 30px 60px -20px rgba(0,0,0,.7);transform:rotate(3deg);animation:float 7s ease-in-out infinite}
-.hmini img{width:100%;height:auto;aspect-ratio:1}
-@keyframes float{50%{transform:rotate(3deg) translateY(-10px)}}
-.seal{animation:none;left:-36px;bottom:60px;width:118px;height:118px}.seal svg{width:100%;height:100%;display:block}.seal .ring{transform-origin:60px 60px;animation:spin 26s linear infinite}
-.chip2{top:28px;right:-14px;z-index:4;color:#fff;letter-spacing:.04em;background:rgba(23,23,21,.62);border-color:rgba(255,200,87,.35)}
-.out{border-top:1px solid rgba(255,200,87,.15);border-bottom:1px solid rgba(255,200,87,.15)}.out span{margin:0 30px}.out:hover div{animation-play-state:paused}
-/* rail cards */
-.lc .ph img{transition:transform 1.4s var(--ease)}.lc:hover .ph img{transform:scale(1.07)}
-/* gallery: grade única e calor leve, só nas miniaturas */
-.gi{isolation:isolate}.gi img{filter:saturate(1.06) contrast(1.04) sepia(.06);transition:transform .9s var(--ease),filter .6s}
-.gi::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(255,200,87,.07),rgba(114,84,61,.10));mix-blend-mode:multiply;transition:opacity .6s}
-.gi:hover::after{opacity:0}.gi:hover img{filter:none}.gi .cap{z-index:2}
-.chip .cnt{display:inline-grid;place-items:center;min-width:22px;height:22px;margin-left:8px;padding:0 6px;border-radius:99px;background:rgba(23,23,21,.08);font-size:.72rem}.chip.on .cnt{background:rgba(255,255,255,.2)}
-/* lightbox enriquecido */
+
+/* ===================== RODADA 3 · TRATAMENTO ASSINATURA: A BANCADA ===================== */
+:root{--s1:8px;--s2:16px;--s3:24px;--s4:clamp(32px,4vw,48px);--s5:clamp(56px,7vw,96px);--s6:clamp(88px,11vw,144px);
+--ease:cubic-bezier(.2,.7,.2,1);--pine:#E4B878;--pine2:#B98A4E;--graf:#3b3833;--tapeY:#FFC857;--kraft:#EFE6D4}
+html{scroll-behavior:smooth}
+section{padding:var(--s6) 0}
+.head{margin-bottom:var(--s4);max-width:760px}.head h2{max-width:13em}
+h2{font-size:clamp(2.4rem,6.4vw,4.7rem);line-height:.98;letter-spacing:-.028em}
+.head p{font-size:clamp(1rem,1.2vw,1.12rem);max-width:34em;margin-top:var(--s2)}
+p.scn,.head p.scn{max-width:none;margin:0 0 var(--s3);opacity:1;display:flex;align-items:center;gap:12px;font:800 .7rem var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#a24c15;margin-bottom:var(--s3)}
+.scn::before{content:"";width:34px;height:2px;background:currentColor;opacity:.6}
+.dk p.scn,.hero p.scn,#galeria p.scn{color:var(--y)}
+.btn{min-height:52px;padding:0 30px;gap:10px;letter-spacing:.01em;transition:transform .35s var(--ease),background .35s,color .35s,border-color .35s}
+.menu .btn{min-height:44px;padding:0 22px}
+.btn-p{position:relative;overflow:hidden;isolation:isolate}
+.btn-p::after{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(100deg,transparent 0 14px,rgba(255,255,255,.16) 14px 15px);transform:translateX(-30%);transition:transform 1.2s var(--ease)}
+.btn-p:hover::after{transform:translateX(0)}.btn-d:hover,.btn-o:hover{transform:translateY(-2px)}
+/* lápis que sublinha os títulos */
+.uline{display:block;width:min(260px,70%);height:12px;margin-top:14px;overflow:visible}
+.uline path{fill:none;stroke:var(--graf);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.4s var(--ease) .2s;opacity:.75}
+.dk .uline path,#galeria .uline path{stroke:var(--y)}.in .uline path{stroke-dashoffset:0}
+/* revelações com gesto */
+.js [data-rv]{transition:opacity 1s var(--ease),transform 1.1s var(--ease),clip-path 1.2s var(--ease);transition-delay:calc(var(--rd,0)*90ms)}
+.js [data-rv=wipe]{clip-path:inset(0 100% 0 0)}.js [data-rv=wipe].in{clip-path:inset(0 0 0 0)}
+.js [data-rv=slide]{opacity:0;transform:translateX(-34px) rotate(-1.2deg)}.js [data-rv=slide].in{opacity:1;transform:none}
+.js [data-rv=drop]{opacity:0;transform:translateY(-26px) rotate(1.5deg)}.js [data-rv=drop].in{opacity:1;transform:none}
+img{transform:none}
+/* ---------- CENA 01 · A TÁBUA ---------- */
+.hero{display:block;min-height:0;padding:0;height:calc(100svh + 170vh);overflow:clip;background:#171715}
+.hpin{position:sticky;top:0;height:100svh;overflow:hidden;background:radial-gradient(60% 50% at 72% 40%,rgba(255,154,77,.22),transparent 70%),radial-gradient(40% 40% at 0 100%,rgba(255,200,87,.10),transparent 70%),#171715}
+.hpin::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(234,228,216,.035) 0 1px,transparent 1px 120px);pointer-events:none}
+.hero .hg{height:100%;display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(28px,5vw,72px);align-items:center;padding-top:96px;padding-bottom:28px;position:relative;z-index:1}
+.htx{color:#fff;position:relative}.hero h1{font-size:clamp(2.6rem,5.2vw,5.1rem);margin-bottom:var(--s3)}
+@media(min-width:861px) and (max-height:780px){.hero h1{font-size:clamp(2.3rem,4.2vw,3.9rem)}.hend .sub{margin-bottom:var(--s3)}}
+.hero .loc{margin-bottom:var(--s3)}
+.hend .sub{max-width:480px;margin-bottom:var(--s4)}
+.hhint{display:inline-flex;align-items:center;gap:12px;margin-top:var(--s3);font-size:.86rem;font-weight:700;color:var(--y);cursor:pointer;background:none;border:0;padding:8px 0;font-family:var(--sans);transition:opacity .4s}
+.hhint svg{width:38px;height:22px;animation:nudge 2.2s var(--ease) infinite}
+@keyframes nudge{50%{transform:translateY(5px)}}
+.bench{position:relative;height:100%;max-height:760px;display:flex;align-items:center;justify-content:center;min-height:0}
+.board{position:relative;height:100%;aspect-ratio:.64;max-width:100%;border-radius:4px;box-shadow:0 2px 0 #8b6a45,0 4px 0 #6f5236,0 50px 90px -30px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.05);background:#a98b66;touch-action:pan-y}
+.board canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:4px;cursor:grab}
+.piece{position:absolute;left:11%;right:11%;top:8%;height:62%;margin:0;border-radius:4px;overflow:hidden;clip-path:inset(0 0 100% 0 round 4px);box-shadow:0 26px 40px -18px rgba(53,39,31,.7),0 0 0 6px rgba(247,245,240,.92);pointer-events:none}
+.piece img{width:100%;height:100%;object-fit:cover}
+.lema{position:absolute;left:6%;right:6%;bottom:9%;width:88%;height:auto;overflow:visible;pointer-events:none}
+.lema text{font:italic 500 54px var(--serif);fill:#35271F;fill-opacity:0;stroke:#35271F;stroke-width:.9;stroke-dasharray:900;stroke-dashoffset:900}
+.lema .ul{fill:none;stroke:#35271F;stroke-width:2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:.7}
+.plane{position:absolute;left:-7%;right:-7%;top:0;height:64px;z-index:3;cursor:grab;touch-action:none;outline-offset:6px;filter:drop-shadow(0 16px 14px rgba(0,0,0,.45))}
+.plane svg{width:100%;height:100%;display:block}.plane:active{cursor:grabbing}
+.tape{position:absolute;left:-40px;top:0;bottom:0;width:22px;z-index:2}
+.tape::before,.tape i{content:"";position:absolute;inset:0;border-radius:3px;background:
+repeating-linear-gradient(180deg,#171715 0 1.5px,transparent 1.5px 9.7px) left top/8px 100% no-repeat,
+repeating-linear-gradient(180deg,#171715 0 2px,transparent 2px 48.5px) left top/14px 100% no-repeat,var(--tapeY)}
+.tape::before{opacity:.18}.tape i{transform-origin:top;transform:scaleY(0);will-change:transform}
+.tape b{position:absolute;left:28px;top:0;white-space:nowrap;font:800 .72rem var(--sans);color:#171715;background:var(--tapeY);padding:4px 8px;border-radius:3px;transform:translateY(-50%);will-change:top}
+.pause{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:59;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:99px;border:1px solid rgba(255,255,255,.25);background:rgba(23,23,21,.82);backdrop-filter:blur(6px);color:#fff;font:700 .72rem var(--sans);cursor:pointer}
+.paused *,.paused *::before,.paused *::after{animation-play-state:paused!important}
+@media(max-width:860px){
+.hero{height:calc(100svh + 150vh)}
+.hero .hg{display:flex;flex-direction:column;align-items:stretch;gap:14px;padding-top:88px;padding-bottom:62px}
+.hero .loc{font-size:.84rem;margin-bottom:12px}.hero h1{font-size:clamp(2.1rem,10.4vw,2.8rem);margin-bottom:0}
+.hhint{margin-top:10px;font-size:.8rem;padding:4px 0}.hhint svg{width:30px;height:18px}
+.js .htx .hend{display:none}
+.bench{flex:1;max-height:none;padding-left:30px}
+.board{height:100%;aspect-ratio:auto;width:100%}
+.tape{left:-30px;width:18px}.tape b{left:24px}
+.plane{height:50px}.pause{padding:0 12px;font-size:.68rem}
+}
+.hend.out{padding:var(--s4) 0 var(--s5);background:#171715;color:#fff}
+.hend.out .sub{opacity:.8;font-size:1.05rem}
+/* ---------- etiquetas de fita crepe ---------- */
+.facts{background:#171715;border:0;padding:6px 0 var(--s4)}
+.facts .wrap{display:flex;flex-wrap:wrap;gap:12px 14px;justify-content:center}
+.facts p{border:0!important;padding:9px 16px;background:var(--kraft);color:#35271F;font:700 .78rem var(--sans);letter-spacing:.04em;text-align:center;box-shadow:0 8px 16px -10px rgba(0,0,0,.6);clip-path:polygon(0 6%,3% 0,97% 4%,100% 0,99% 94%,96% 100%,4% 96%,0 100%)}
+.facts p:nth-child(odd){transform:rotate(-1.2deg)}.facts p:nth-child(even){transform:rotate(1deg)}
+/* ---------- CENA 02 · AS LINHAS ---------- */
+#linhas{padding-bottom:var(--s5)}
+#rc{margin:var(--s3) 0}
+#rc .chip,#gf .fmk{border-radius:2px}
+.lc{border-radius:3px}.lc .ph img{transform:none!important}
+.lc .no{position:absolute;right:18px;top:16px;font:italic 500 1.05rem var(--serif);color:#fff;opacity:.9}
+.rtape{height:30px;margin:0 max(22px,calc((100vw - 1240px)/2 + 22px));border-radius:3px;background:var(--tapeY);position:relative;overflow:hidden;box-shadow:0 10px 20px -14px rgba(0,0,0,.5)}
+.rti{position:absolute;left:0;top:0;bottom:0;will-change:transform;background:repeating-linear-gradient(90deg,#171715 0 1.5px,transparent 1.5px 10px) 0 0/auto 9px repeat-x,repeating-linear-gradient(90deg,#171715 0 2px,transparent 2px 50px) 0 0/auto 16px repeat-x}
+.rti span{position:absolute;bottom:3px;font:800 .66rem var(--sans);color:#171715;transform:translateX(-50%)}
+.rti span:first-child{transform:translateX(2px)}
+#galeria .scn{color:var(--y)}#galeria h2{color:#fff}
+/* ---------- CENA 03 · A BANCADA ---------- */
+#galeria{background:radial-gradient(80% 60% at 50% 0,rgba(255,200,87,.10),transparent 70%),linear-gradient(180deg,#3a2a1f,#2c2018);color:#fff;position:relative;overflow:hidden}
+#galeria::before{content:"";position:absolute;inset:0;background:var(--wood);opacity:.22;mix-blend-mode:multiply;pointer-events:none}
+#galeria::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 23%,rgba(0,0,0,.18) 23% calc(23% + 2px));pointer-events:none}
+#galeria .wrap{position:relative;z-index:1}
+#galeria .head p{color:rgba(247,245,240,.78)}#galeria .head p.scn{color:var(--y)}
+.ftape{position:relative;margin:var(--s3) 0 var(--s5);padding-top:44px;max-width:860px}
+.ftape .trk{position:absolute;left:0;right:0;top:0;height:34px;border-radius:3px;background:
+repeating-linear-gradient(90deg,#171715 0 1.5px,transparent 1.5px 9px) 0 0/auto 10px repeat-x,
+repeating-linear-gradient(90deg,#171715 0 2px,transparent 2px 45px) 0 0/auto 18px repeat-x,var(--tapeY);box-shadow:0 12px 22px -14px rgba(0,0,0,.8)}
+.ftape .pen{position:absolute;top:24px;left:0;width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-top:14px solid #171715;transition:transform .8s var(--ease);z-index:2}
+.fmks{display:flex;gap:6px;flex-wrap:wrap;justify-content:space-between}
+.fmk{position:relative;min-height:46px;padding:0 6px;background:none;border:0;color:rgba(247,245,240,.72);font:700 .9rem var(--sans);cursor:pointer;text-align:left}
+.fmk::before{content:"";position:absolute;left:50%;top:-12px;width:2px;height:12px;background:var(--tapeY)}
+.fmk b{display:inline-block;margin-left:6px;font:italic 500 .95rem var(--serif);color:var(--tapeY)}
+.fmk[aria-pressed=true],.fmk:hover{color:#fff}
+.fmk[aria-pressed=true] span{text-decoration:underline;text-decoration-color:var(--tapeY);text-underline-offset:6px;text-decoration-thickness:2px}
+.gal2{columns:auto;position:relative;transition:height .8s var(--ease)}
+.gi{position:absolute;left:0;top:0;display:block;margin:0;padding:0;border:0;background:none;cursor:zoom-in;transition:transform .9s var(--ease),opacity .6s,visibility .6s;break-inside:auto;overflow:visible;border-radius:0}
+.gi.off{opacity:0;visibility:hidden;pointer-events:none}
+.gin{display:block;background:#F7F5F0;padding:9px 9px 0;box-shadow:0 1px 0 rgba(0,0,0,.08),0 24px 34px -20px rgba(0,0,0,.85);animation:drift 9s ease-in-out infinite;animation-delay:calc(var(--i,0)*-1.3s);transition:box-shadow .5s,transform .5s var(--ease);position:relative}
+@keyframes drift{50%{transform:translate3d(0,-4px,0) rotate(.35deg)}}
+.gi:hover .gin,.gi:focus-visible .gin{box-shadow:0 1px 0 rgba(0,0,0,.08),0 40px 50px -22px rgba(0,0,0,.95)}
+.gin::before{content:"";position:absolute;top:-11px;left:calc(50% - 38px);width:76px;height:22px;background:rgba(239,230,212,.86);transform:rotate(var(--tt,-3deg));box-shadow:0 2px 4px rgba(0,0,0,.15);clip-path:polygon(0 8%,4% 0,96% 6%,100% 0,98% 92%,94% 100%,6% 95%,0 100%);z-index:2}
+.gi img{width:100%;height:auto;transform:none!important;filter:saturate(1.05) contrast(1.03) sepia(.05);display:block;border-radius:0}
+.gi:hover img{filter:none}
+.gcap{display:flex;gap:10px;align-items:baseline;padding:10px 4px 12px;color:var(--graf);font:italic 500 .92rem/1.3 var(--serif);text-align:left}
+.gcap i{font:800 .62rem var(--sans);letter-spacing:.14em;color:#a24c15;font-style:normal;flex:none}
+.gi .cap{display:none}
+.galcta{margin-top:var(--s5);display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.galcta .btn-d{background:var(--tapeY);color:#171715}.galcta .btn-d:hover{background:#fff}
+/* lightbox (rodada 2, sem escala na foto) */
 .lb2{display:flex;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s var(--ease),visibility .45s;padding:24px 84px 104px;overflow-y:auto}
 .lb2.on{opacity:1;visibility:visible;pointer-events:auto}
-.lbf{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,320px);gap:clamp(24px,4vw,48px);align-items:center;width:100%;max-width:1120px;text-align:left;transform:scale(.97);transition:transform .5s var(--ease)}.lb2.on .lbf{transform:none}.lb2 .lbf{text-align:left}
-.lbm{display:grid;place-items:center;min-width:0}
-#lbi{max-height:76vh;opacity:0;transform:translateX(var(--dx,0)) scale(.985);transition:opacity .45s var(--ease),transform .55s var(--ease)}#lbi.in{opacity:1;transform:none}
+.lbf{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,320px);gap:clamp(24px,4vw,48px);align-items:center;width:100%;max-width:1120px;transform:translateY(14px);transition:transform .6s var(--ease)}.lb2.on .lbf{transform:none}
+.lb2 .lbf{text-align:left}.lbm{display:grid;place-items:center;min-width:0;background:#F7F5F0;padding:10px;border-radius:2px}
+#lbi{max-height:74vh;opacity:0;transition:opacity .45s var(--ease),clip-path .7s var(--ease);clip-path:inset(0 0 0 0);border-radius:0}#lbi.in{opacity:1}
 .lb2 figcaption.lbd{margin:0;opacity:1;font-size:1rem;display:grid;gap:12px;justify-items:start}
-.lbk{font:800 .7rem var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--y);padding:6px 12px;border-radius:99px;background:rgba(255,200,87,.14)}
-#lbc{font:500 clamp(1.5rem,2.6vw,2.1rem)/1.1 var(--serif);letter-spacing:-.02em}
+.lbk{font:800 .7rem var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--y);padding:6px 12px;border-radius:2px;background:rgba(255,200,87,.14)}
+#lbc{font:italic 500 clamp(1.5rem,2.6vw,2.1rem)/1.1 var(--serif);letter-spacing:-.02em}
 .lbt{opacity:.78;font-size:.95rem;line-height:1.6}.lbx{font-size:.82rem;font-weight:700;color:#EAE4D8;border-top:1px solid rgba(255,255,255,.14);padding-top:12px;width:100%}
 .lbx::before{content:"✦ ";color:var(--o)}.lbn{font-size:.8rem;opacity:.6;letter-spacing:.08em}
 .lb2 #lbw{margin-top:6px;min-height:52px;padding:0 28px}
 .lbs{position:absolute;left:0;right:0;bottom:16px;display:flex;gap:8px;justify-content:center;overflow-x:auto;padding:4px 16px;scrollbar-width:none}.lbs::-webkit-scrollbar{display:none}
-.lb2 .lbs button{position:static;flex:0 0 auto;width:52px;height:52px;border-radius:6px;padding:0;overflow:hidden;border:1.5px solid transparent;opacity:.5;transition:opacity .3s,border-color .3s;background:none}
+.lb2 .lbs button{position:static;flex:0 0 auto;width:52px;height:52px;border-radius:2px;padding:0;overflow:hidden;border:1.5px solid transparent;opacity:.5;transition:opacity .3s,border-color .3s;background:none}
 .lb2 .lbs button[aria-current],.lb2 .lbs button:hover{opacity:1;border-color:var(--y)}.lbs img{width:100%;height:100%;max-height:none;object-fit:cover;border-radius:0}
-/* localização */
+/* ---------- CENA 04 · O RISCO (moldura do configurador; o configurador não muda) ---------- */
+#medida .cvw{padding-top:30px}
+#medida .cvw::before{content:"";position:absolute;left:0;right:0;top:0;height:22px;border-radius:2px;background:
+repeating-linear-gradient(90deg,#171715 0 1.5px,transparent 1.5px 9px) 0 0/auto 8px repeat-x,
+repeating-linear-gradient(90deg,#171715 0 2px,transparent 2px 45px) 0 0/auto 14px repeat-x,var(--tapeY)}
+#medida .cvw{position:relative}
+/* ---------- CENA 05 · UMA OU MUITAS ---------- */
+.duo{gap:var(--s4);align-items:start}
+.duo>div{border-radius:3px;position:relative}
+.duo .b{background:#fff;box-shadow:8px 8px 0 -1px #EAE4D8,16px 16px 0 -2px #e9c48a,24px 24px 0 -3px rgba(244,162,74,.7);margin-right:24px}
+.duo .a{box-shadow:0 30px 50px -30px rgba(0,0,0,.6)}
+.duo .tag{position:absolute;right:20px;top:-14px;background:var(--kraft);color:#35271F;font:italic 500 1rem var(--serif);padding:6px 14px;transform:rotate(2deg);box-shadow:0 6px 12px -8px rgba(0,0,0,.5)}
+/* ---------- parceria: o traço que vira peça ---------- */
+.trace{display:block;width:100%;height:60px;margin-top:var(--s3)}
+.trace path{fill:none;stroke:var(--tapeY);stroke-width:2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:var(--tr,1)}
+.trace .d{stroke:rgba(255,200,87,.35);stroke-dasharray:4 7}
+/* ---------- CENA 06 · DO RISCO À PEÇA ---------- */
+.proc{display:grid;grid-template-columns:1fr 1fr;gap:var(--s5);align-items:start}
+.pvis{position:sticky;top:110px}
+.pboard{position:relative;aspect-ratio:4/3.1;border-radius:3px;overflow:hidden;background:var(--plank,var(--wood)) center/cover,var(--pine);box-shadow:0 2px 0 #8b6a45,0 4px 0 #6f5236,0 40px 70px -34px rgba(53,39,31,.65)}
+.pboard svg{position:absolute;inset:0;width:100%;height:100%}
+.psk path{fill:none;stroke:var(--graf);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s var(--ease);opacity:.85}
+.pboard[data-s] .psk path{stroke-dashoffset:0}
+.pdm{opacity:0;transition:opacity .8s}.pdm line,.pdm path{stroke:#d9631c;stroke-width:1.6;fill:none}.pdm text{font:700 12px Manrope,sans-serif;fill:#a24c15;text-anchor:middle}
+.pboard[data-s="2"] .pdm,.pboard[data-s="3"] .pdm{opacity:1}
+.ppl{position:absolute;left:-30%;top:46%;width:34%;opacity:0;transition:opacity .6s}
+.pboard[data-s="3"] .ppl{opacity:1;animation:pass 2.8s var(--ease) infinite}
+@keyframes pass{0%{transform:translateX(0)}70%,100%{transform:translateX(420%)}}
+.pph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(0 100% 0 0);transition:clip-path 1.4s var(--ease)}
+.pboard[data-s="4"] .pph{clip-path:inset(0 0 0 0)}
+.pboard[data-s="4"] .psk,.pboard[data-s="4"] .pdm{opacity:0}
+.pst{position:absolute;left:14px;top:14px;z-index:3;background:#171715;color:var(--tapeY);font:800 .68rem var(--sans);letter-spacing:.16em;text-transform:uppercase;padding:7px 12px;border-radius:2px}
+.pcap{position:absolute;right:14px;bottom:14px;z-index:3;background:rgba(247,245,240,.92);color:#35271F;font:italic 500 .9rem var(--serif);padding:6px 12px;opacity:0;transition:opacity .6s .6s}
+.pboard[data-s="4"] .pcap{opacity:1}
+.stack .sc{position:relative;top:auto!important;min-height:0;margin-bottom:var(--s3);border-radius:3px;box-shadow:none;border:1px solid rgba(23,23,21,.08);transition:transform .6s var(--ease),box-shadow .6s}
+.stack .sc.on{opacity:1;transform:translateX(10px);box-shadow:-10px 0 0 0 #171715}
+.sc b{font-size:clamp(3.2rem,8vw,5.6rem)}
+/* ---------- CENA 07 · O PINUS ---------- */
+.pin7{display:grid;grid-template-columns:1.1fr 1fr;gap:var(--s5);align-items:center}
+.rings{width:100%;max-width:520px;aspect-ratio:1;justify-self:center;position:relative}
+.rings svg{width:100%;height:100%;overflow:visible;animation:breathe 14s ease-in-out infinite}
+@keyframes breathe{50%{transform:rotate(4deg) scale(1.015)}}
+.rings path{fill:none;stroke:rgba(228,184,120,.75);stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:var(--rg,1)}
+.rings .bark{stroke:#72543D;stroke-width:5}
+.rings .ctr{fill:#E4B878}
+.rings span{position:absolute;right:2%;bottom:8%;font:italic 500 1.05rem var(--serif);color:var(--tapeY);transform:rotate(-4deg)}
+.stats{margin-top:var(--s5);gap:var(--s3)}
+.stats div{position:relative;border-top:0!important;padding-top:28px!important}
+.stats div::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:repeating-linear-gradient(90deg,rgba(255,200,87,.85) 0 1.5px,transparent 1.5px 9px) 0 0/auto 8px repeat-x,repeating-linear-gradient(90deg,rgba(255,200,87,.85) 0 2px,transparent 2px 45px) 0 0/auto 14px repeat-x;border-top:1.5px solid rgba(255,200,87,.7)}
+/* ---------- CENA 08 · DÚVIDAS ---------- */
+.faq{counter-reset:q;max-width:860px}
+.faq summary::before{counter-increment:q;content:counter(q,decimal-leading-zero);font:800 .7rem var(--sans);letter-spacing:.14em;color:#a24c15;min-width:28px}
+.faq summary{justify-content:flex-start}.faq summary::after{margin-left:auto}
+.faq a{text-decoration:underline;text-underline-offset:3px;font-weight:700}
+.faq details[open]{background:linear-gradient(90deg,rgba(255,200,87,.16),transparent 70%)}
+.faq details{padding-left:10px;padding-right:10px;transition:background .5s}
+/* ---------- CENA 09 · FICHA ---------- */
+#orcamento{background:var(--bege)}
+.bf{position:relative;border-radius:2px;background:#fffdf8 repeating-linear-gradient(180deg,transparent 0 35px,rgba(53,39,31,.07) 35px 36px);box-shadow:0 2px 0 rgba(0,0,0,.04),0 40px 60px -40px rgba(53,39,31,.55);padding-top:clamp(56px,7vw,72px)}
+.bf::before{content:"FICHA DE PEDIDO · ART PINOS";position:absolute;left:0;right:0;top:0;padding:14px clamp(20px,4vw,40px);font:800 .7rem var(--sans);letter-spacing:.2em;color:#35271F;border-bottom:2px solid #35271F}
+.bf::after{content:"";position:absolute;right:clamp(20px,4vw,40px);top:-12px;width:86px;height:24px;background:rgba(239,230,212,.9);transform:rotate(4deg);box-shadow:0 3px 6px rgba(0,0,0,.12)}
+.bf select,.bf input:not([type=range]),.bf textarea{border-radius:2px;background:#fff}
+/* ---------- CENA 10 · ONDE ---------- */
 #local{background:var(--off)}.lcg{display:grid;grid-template-columns:1fr 1.05fr;gap:var(--s5);align-items:center}
 .lcp{margin:var(--s2) 0 var(--s4);color:#5b5247;max-width:520px;font-size:1.05rem}
 .lcl{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3) var(--s4);margin:0}.lcl div{border-top:1.5px solid rgba(23,23,21,.18);padding-top:14px}
 .lcl dt{font:800 .7rem var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#a24c15;margin-bottom:6px}.lcl dd{margin:0;font-weight:500}
 .lcl a{text-decoration:underline;text-underline-offset:3px;font-weight:700;display:inline-block;padding:4px 0}
-.lcm{position:relative;border-radius:6px;overflow:hidden;background:radial-gradient(70% 80% at 60% 40%,#4a392d,#171715);aspect-ratio:4/3.3;color:#fff}
-.lcm svg{position:absolute;inset:0;width:100%;height:100%}.lcm .sea{fill:rgba(255,200,87,.10)}.lcm .st path{fill:none;stroke:rgba(234,228,216,.13);stroke-width:1.4}
-.lcm .pin path{fill:url(#sg);fill:#F4A24A}.lcm .pl{fill:rgba(244,162,74,.35);transform-origin:200px 170px;animation:pulse 2.6s ease-out infinite}
+.lcm{position:relative;border-radius:3px;overflow:hidden;background:var(--plank,var(--wood)) center/cover,var(--pine);aspect-ratio:4/3.3;color:#fff;box-shadow:0 2px 0 #8b6a45,0 4px 0 #6f5236,0 40px 70px -34px rgba(53,39,31,.65);background-size:cover}
+.lcm svg{position:absolute;inset:0;width:100%;height:100%}.lcm .sea{fill:rgba(53,39,31,.12)}.lcm .st path{fill:none;stroke:rgba(59,56,51,.45);stroke-width:1.4;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.4s var(--ease)}
+.lcm.in .st path{stroke-dashoffset:0}
+.lcm .pin path{fill:#d9631c}.lcm .pl{fill:rgba(217,99,28,.35);transform-origin:200px 170px;animation:pulse 2.6s ease-out infinite}
 @keyframes pulse{0%{transform:scale(.6);opacity:.9}100%{transform:scale(3.2);opacity:0}}
 .lcc{position:absolute;left:0;right:0;bottom:0;padding:var(--s3);display:grid;gap:6px;background:linear-gradient(transparent,rgba(23,23,21,.92) 38%)}
 .lcc strong{font:500 1.8rem var(--serif);letter-spacing:-.02em}.lcc span{opacity:.75;font-size:.9rem}
 .lcb{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.lcb .btn{flex:1 1 200px}
-.faq a{text-decoration:underline;text-underline-offset:3px;font-weight:700}
-/* rodapé */
+/* ---------- final + rodapé ---------- */
+.final{padding:var(--s2) 0 var(--s6)}
+.fbox{border-radius:3px}
 .fb .btn{margin-top:var(--s3)}.fsm{opacity:.7;font-size:.82rem;max-width:240px;margin-top:6px}
 .fin .top{font-weight:700;color:var(--bege)}.fin .top:hover{color:var(--y)}
+.fin .pz{background:none;border:0;color:#A6A096;font:600 .8rem var(--sans);cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:6px 0}
 @media(max-width:860px){
-.hstage{margin:0 auto;width:100%;max-width:340px}.hmini{right:-10px;bottom:-30px;width:38%}.seal{left:-12px;bottom:40px;width:92px;height:92px}.chip2{right:-4px;top:18px}
+.proc{grid-template-columns:1fr;gap:var(--s3)}.pvis{top:72px;z-index:4;margin:0 -22px;padding:8px 22px 12px;background:var(--off)}.pboard{aspect-ratio:16/10}
+.stack .sc.on{transform:none;box-shadow:-6px 0 0 0 #171715}
+.pin7{grid-template-columns:1fr}.rings{max-width:300px}
 .lcg{grid-template-columns:1fr}.lcl{grid-template-columns:1fr}.lcm{aspect-ratio:4/5}.lcm svg{height:60%}
 .lb2{padding:60px 14px 92px;align-items:flex-start}.lbf{grid-template-columns:1fr;gap:16px}.lb2 .lbf{text-align:center}.lb2 figcaption.lbd{justify-items:center;gap:8px}
 #lbi{max-height:50vh}.lbt{font-size:.88rem}.lbs{display:none}.lb2 #lbw{width:100%}
 .fin{flex-direction:column}
+.duo .b{margin-right:16px}
+.ftape{padding-top:40px}.ftape .pen,.fmk::before{display:none}.fmks{display:grid;grid-template-columns:auto auto;justify-content:start}.fmk[aria-pressed=true]::after{content:"";position:absolute;left:6px;top:-6px;border-left:6px solid transparent;border-right:6px solid transparent;border-top:9px solid var(--tapeY)}.fmks{justify-content:flex-start;gap:2px 10px}.fmk{font-size:.82rem;min-height:44px}
+.gcap{font-size:.8rem;padding:8px 2px 9px}.gin{padding:6px 6px 0}.gin::before{width:54px;height:16px;left:calc(50% - 27px);top:-8px}
 }
-@media(prefers-reduced-motion:reduce){.js .rv{opacity:1!important;transform:none!important}.hstage{transform:none!important}#lbi{opacity:1}}
+
+.hero .micro{opacity:.65;font-size:.86rem;margin-top:14px}.hend.out .cta-row{margin-bottom:6px}
+.plane:focus-visible{opacity:1!important}
+.lcm .sea{fill:rgba(53,39,31,.16)}
+
+.piece{background:#F7F5F0}.piece img{object-fit:contain}
+.pph{position:absolute;inset:6% 0;margin:auto;height:88%;width:auto;max-width:92%;object-fit:contain;border:6px solid #F7F5F0;box-shadow:0 20px 34px -18px rgba(53,39,31,.75);clip-path:inset(0 100% 0 0);transition:clip-path 1.4s var(--ease)}
+.hhint svg{flex:none}
 </style>
 <meta name="theme-color" content="#171715"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FurnitureStore", "@id": "https://artpinos.github.io/artpinos/#empresa", "name": "ART PINOS", "slogan": "Sua ideia vira madeira.", "description": "Estúdio de marcenaria em Fortaleza, especializado em pinus: móveis de pinus sob medida, móveis planejados, montagem, tábuas e peças artísticas, da peça exclusiva ao atacado.", "url": "https://artpinos.github.io/artpinos/", "logo": "https://artpinos.github.io/artpinos/icon-192.png", "image": "https://artpinos.github.io/artpinos/og.jpg", "telephone": "+5585988443183", "address": {"@type": "PostalAddress", "addressLocality": "Fortaleza", "addressRegion": "CE", "addressCountry": "BR"}, "areaServed": {"@type": "City", "name": "Fortaleza"}, "hasMap": "https://maps.app.goo.gl/hc62T4gMwU7dAPMc6", "contactPoint": {"@type": "ContactPoint", "telephone": "+5585988443183", "contactType": "customer service", "url": "https://wa.me/5585988443183", "availableLanguage": "pt-BR"}, "knowsAbout": ["Pinus", "Marcenaria", "Móveis sob medida", "Móveis planejados"], "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Móveis de pinus sob medida"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Móveis planejados"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Montagem de móveis"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Tábuas e presentes personalizados"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Peças artísticas e decorativas"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Cenários e projetos fotográficos"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Produção em grande quantidade (atacado)"}}], "sameAs": ["https://instagram.com/art_pinos"]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Vocês trabalham só com pinus?", "acceptedAnswer": {"@type": "Answer", "text": "Pinus é a nossa especialidade e prioridade. Também fazemos móveis planejados em outros materiais e a montagem. Conte o que você precisa e dizemos o melhor caminho."}}, {"@type": "Question", "name": "Quanto tempo leva para ficar pronto?", "acceptedAnswer": {"@type": "Answer", "text": "Depende do projeto: tamanho, acabamento e quantidade. Informamos o prazo na conversa, depois de entender o que você precisa."}}, {"@type": "Question", "name": "Como funciona o orçamento?", "acceptedAnswer": {"@type": "Answer", "text": "Você conta a ideia e as medidas, e nós avaliamos o projeto e respondemos pelo WhatsApp. Cada peça é única, então o valor é calculado caso a caso."}}, {"@type": "Question", "name": "Posso mandar uma foto ou desenho de referência?", "acceptedAnswer": {"@type": "Answer", "text": "Pode. Fotos, desenhos e medidas ajudam bastante. Envie pelo WhatsApp depois de preencher o pedido."}}, {"@type": "Question", "name": "Vocês fazem pedidos em grande quantidade?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Quantidades e condições do atacado são combinadas por projeto."}}, {"@type": "Question", "name": "E a entrega?", "acceptedAnswer": {"@type": "Answer", "text": "É combinada por projeto, conforme o local e o tamanho da peça."}}, {"@type": "Question", "name": "Vocês fazem montagem de móveis?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Também fazemos móveis planejados em outros materiais e a montagem, então você resolve tudo no mesmo lugar."}}, {"@type": "Question", "name": "Atendem arquitetos, designers e decoradores?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Somos parceiros de fabricação para projetos personalizados: você desenha, a ART PINOS produz. Atendemos também lojas, restaurantes e eventos."}}, {"@type": "Question", "name": "Posso ver como a peça vai ficar antes de pedir?", "acceptedAnswer": {"@type": "Answer", "text": "Pode montar uma simulação no configurador 3D e enviar para a gente pelo WhatsApp. É uma visualização ilustrativa: medidas, materiais e acabamento finais são confirmados no orçamento."}}, {"@type": "Question", "name": "Onde fica a ART PINOS?", "acceptedAnswer": {"@type": "Answer", "text": "Somos um estúdio de marcenaria em Fortaleza, CE. A localização está no Google Maps, e o atendimento é direto pelo WhatsApp."}}]}</script>
 </head>
@@ -348,25 +510,25 @@ section{padding:var(--s6) 0}.head{margin-bottom:var(--s4)}.final{padding:var(--s
 <nav class="menu" aria-label="Principal"><a href="#linhas">O que fazemos</a><a href="#galeria">Portfólio</a><a href="#medida">Monte em 3D</a><a href="#parceria">Profissionais</a><a class="btn btn-p" data-wa="orcamento">Pedir orçamento</a></nav>
 <button class="burger" id="bg" aria-label="Abrir menu" aria-expanded="false"><i></i><i></i></button>
 </div></header>
-<main><section class="hero" id="inicio"><canvas id="grain" aria-hidden="true"></canvas><div class="glow" aria-hidden="true"></div><div class="wrap">
-<div><p class="loc">Estúdio de marcenaria em Fortaleza, especializado em pinus</p>
+<main><section class="hero" id="inicio" aria-label="Abertura: a tábua"><div class="hpin"><div class="wrap hg">
+<div class="htx"><p class="scn">01 — A tábua</p><p class="loc">Estúdio de marcenaria em Fortaleza, especializado em pinus</p>
 <h1><span class="w"><i style="--d:0">Madeira</i></span> <span class="w"><i style="--d:1">com</i></span> <span class="w"><i style="--d:2">assinatura,</i></span> <span class="w"><i style="--d:3">feita</i></span> <span class="w"><i style="--d:4">só</i></span> <span class="w"><i style="--d:5">para</i></span> <span class="w"><i style="--d:6">você.</i></span></h1>
-<p class="sub">Móveis, tábuas e objetos desenhados com você e fabricados com cuidado artesanal. Do exemplar único à produção em escala para arquitetos e empresas.</p>
+<div class="hend" id="hend"><p class="sub">Móveis, tábuas e objetos desenhados com você e fabricados com cuidado artesanal. Do exemplar único à produção em escala para arquitetos e empresas.</p>
 <div class="cta-row"><a class="btn btn-p" data-wa="projeto">Solicitar orçamento</a><a class="btn btn-o" href="#galeria">Ver o portfólio</a></div><p class="micro">Atendimento direto pelo WhatsApp.</p></div>
-<div class="hstage" id="hstage"><div class="tilt" id="tilt"></div>
-<figure class="hmini"><img src="img/tab_frios.webp" alt="Tábua de pinus com cabo servindo canapés numa mesa de frios" width="780" height="780" decoding="async"></figure>
-<div class="seal" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC857"/><stop offset="1" stop-color="#FF9A4D"/></linearGradient><path id="sp" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0"/></defs><circle cx="60" cy="60" r="59" fill="url(#sg)"/><g class="ring"><text font-size="9.4" font-weight="800" fill="#171715" font-family="Manrope,system-ui,sans-serif"><textPath href="#sp" textLength="276" lengthAdjust="spacing">SUSTENTABILIDADE E A ARTE EM PINUS ✦ </textPath></text></g><g fill="none" stroke="#171715" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M60 38 75 74H45Z"/><path d="M60 50v34M60 60l5-5M60 67l-5-5"/></g></svg></div>
-<span class="chip2">Feito em Fortaleza, CE</span>
-</div>
-</div></section>
+<button type="button" class="hhint" id="hhint"><svg viewBox="0 0 38 22" aria-hidden="true"><rect x="1" y="3" width="24" height="9" rx="3" fill="currentColor"/><path d="M31 2v15M26 12l5 6 5-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Role ou arraste a plaina</button></div>
+<div class="bench"><div class="board" id="board"><span class="tape" id="tape" aria-hidden="true"><i></i><b>0 cm</b></span><canvas id="plank" aria-hidden="true"></canvas>
+<figure class="piece" id="piece"><img src="img/hero.webp" alt="Tábua de pinus em formato de folha com salada de frutas, sobre um tronco com pinhas" width="860" height="1060" fetchpriority="high" decoding="async"></figure>
+<svg class="lema" id="lema" viewBox="0 0 600 100" aria-hidden="true"><text x="300" y="60" text-anchor="middle">Sua ideia vira madeira.</text><path class="ul" pathLength="1" d="M80 82C220 74 390 90 520 77"/></svg>
+<div class="plane" id="plane" role="slider" tabindex="0" aria-label="Plaina: aplaine a tábua" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="tábua bruta"><svg viewBox="0 0 430 64" preserveAspectRatio="none" aria-hidden="true"><rect x="4" y="9" width="422" height="46" rx="10" fill="#2b1f17"/><rect x="10" y="13" width="410" height="38" rx="8" fill="#72543D"/><path d="M16 22H414M16 30H414M16 40H414" stroke="#5e4431" stroke-width="1.4"/><rect x="152" y="4" width="126" height="56" rx="8" fill="#232120"/><rect x="161" y="11" width="108" height="42" rx="5" fill="#57514b"/><path d="M170 22H260" stroke="#7a736b" stroke-width="3" stroke-linecap="round"/><circle cx="72" cy="32" r="13" fill="#FFC857"/><circle cx="72" cy="32" r="5" fill="#b8862c"/><rect x="326" y="18" width="74" height="28" rx="14" fill="#FF9A4D"/><path d="M12 52H418" stroke="#FFC857" stroke-width="3"/></svg></div>
+</div></div></div></div></section>
 <div class="facts"><div class="wrap"><p>Projetos sob medida</p><p>Móveis e peças em pinus</p><p>Móveis planejados e montagem</p><p>Produção para empresas e eventos</p></div></div>
-<section id="linhas" style="padding-bottom:var(--s5)"><div class="wrap"><div class="head rv"><h2>Peças feitas sob medida, do pinus ao planejado.</h2><p>Cada linha nasce de uma conversa. Deslize, escolha a que mais combina com o seu projeto e conte o que você imagina.</p></div><div class="filters" id="rc"></div></div>
+<section id="linhas"><div class="wrap"><div class="head rv"><p class="scn">02 — As linhas</p><h2>Peças feitas sob medida, do pinus ao planejado.</h2><p>Cada linha nasce de uma conversa. Deslize, escolha a que mais combina com o seu projeto e conte o que você imagina.</p></div><div class="filters" id="rc"></div></div>
 <div class="rail" id="rail"></div>
+<div class="rtape" id="rtape" aria-hidden="true"></div>
 <div class="arrows"><button id="pv" aria-label="Anterior">←</button><button id="nx" aria-label="Próximo">→</button></div></section>
-<div class="out" aria-hidden="true"><div><span>Sua ideia vira madeira</span>✦<span>Sustentabilidade e a arte em pinus</span>✦<span>Projetos sob medida</span>✦<span>Do pinus ao planejado</span>✦<span>Sua ideia vira madeira</span>✦<span>Sustentabilidade e a arte em pinus</span>✦<span>Projetos sob medida</span>✦<span>Do pinus ao planejado</span>✦</div></div>
-<section id="galeria" style="background:var(--bege)"><div class="wrap"><div class="head"><h2>Feito pela ART PINOS.</h2><p>Peças reais da nossa marcenaria: tábuas, objetos e móveis. Toque em uma foto para ver os detalhes.</p></div>
-<div class="filters" id="gf"></div><div class="gal2" id="gal"></div><p class="galcta"><a class="btn btn-d" data-wa="x" data-m="Olá! Vi as peças do portfólio no site da ART PINOS e quero uma peça assim. Posso enviar a foto da que mais gostei?">Quero uma peça assim</a></p></div></section>
-<section class="dk" id="medida"><div class="wrap"><div class="head"><h2>Monte sua peça em 3D.</h2><p>Escolha um modelo, experimente medidas, acabamentos, cor de parede e luz, e veja sua ideia ganhar forma. Depois, envie para a ART PINOS pelo WhatsApp.</p></div>
+<section id="galeria"><div class="wrap"><div class="head"><p class="scn">03 — A bancada</p><h2>Feito pela ART PINOS.</h2><p>Peças reais da nossa marcenaria: tábuas, objetos e móveis. Toque em uma foto para ver os detalhes.</p></div>
+<div class="ftape" id="gf" role="group" aria-label="Filtrar peças por tipo"></div><div class="gal2" id="gal"></div><p class="galcta"><a class="btn btn-d" data-wa="x" data-m="Olá! Vi as peças do portfólio no site da ART PINOS e quero uma peça assim. Posso enviar a foto da que mais gostei?">Quero uma peça assim</a></p></div></section>
+<section class="dk" id="medida"><div class="wrap"><div class="head"><p class="scn">04 — O risco</p><h2>Monte sua peça em 3D.</h2><p>Escolha um modelo, experimente medidas, acabamentos, cor de parede e luz, e veja sua ideia ganhar forma. Depois, envie para a ART PINOS pelo WhatsApp.</p></div>
 <div class="cfg"><div class="cvw"><div class="cv"><canvas id="cv3" aria-label="Visualização 3D da peça escolhida"></canvas><svg id="dm" aria-hidden="true"></svg>
 <div class="views" id="vw"><button data-v="d" type="button">3D</button><button data-v="f" type="button">Frente</button><button data-v="l" type="button">Lado</button><button data-v="c" type="button">Cima</button><button data-v="dm" class="on" type="button">Medidas</button><button data-v="pe" type="button">Escala</button></div>
 <span class="hint" id="hint">Arraste para girar</span><span class="zm"><button id="zi" aria-label="Aproximar" type="button">+</button><button id="zo" aria-label="Afastar" type="button">−</button></span>
@@ -376,34 +538,36 @@ section{padding:var(--s6) 0}.head{margin-bottom:var(--s4)}.final{padding:var(--s
 <div><p class="st"><i>3</i>Acabamento e ambiente</p><p class="sl">Madeira da peça<b id="fn"></b></p><div class="fins" id="fin"></div><p class="sl">Parede<b id="wn"></b></p><div class="fins" id="wl"></div><p class="sl">Luz</p><div class="filters" id="lt"></div></div>
 <div class="send"><p class="st"><i>4</i>Envie para a gente</p><div class="sumr" id="sm"></div><div class="acts"><a id="uw" class="btn btn-p" target="_blank" rel="noopener">Enviar esta peça pelo WhatsApp</a><button id="us2" class="btn btn-o" type="button">Salvar imagem para compartilhar</button></div><a href="#orcamento" id="us" class="lnk">Prefere detalhar? Usar esta configuração no formulário</a><p class="note">Visualização ilustrativa. Medidas, materiais e acabamento finais são confirmados no orçamento.</p></div></div></div></div></section>
 <section id="modos"><div class="wrap">
-<div class="head rv"><h2>Uma peça única ou muitas peças.</h2></div>
+<div class="head rv"><p class="scn">05 — Uma ou muitas</p><h2>Uma peça única ou muitas peças.</h2></div>
 <div class="duo rv">
-<div class="a"><h3>Projetos sob medida</h3><p>Peças desenhadas com você para o seu espaço, do primeiro rascunho à montagem. Medidas, material e acabamento são definidos em conversa, antes de a madeira ser cortada.</p>
+<div class="a"><span class="tag" aria-hidden="true">uma</span><h3>Projetos sob medida</h3><p>Peças desenhadas com você para o seu espaço, do primeiro rascunho à montagem. Medidas, material e acabamento são definidos em conversa, antes de a madeira ser cortada.</p>
 <ul><li>Móveis de pinus sob medida</li><li>Móveis planejados e montagem</li><li>Peças artísticas e autorais</li><li>Cenários e projetos fotográficos</li><li>Tábuas e presentes personalizados</li></ul>
 <a class="btn btn-p" data-wa="x" data-m="Olá! Conheci a ART PINOS pelo site e quero uma peça exclusiva, sob medida para o meu espaço.">Quero uma peça exclusiva</a></div>
-<div class="b"><h3>Grandes quantidades</h3><p>Produção em volume para lojas, restaurantes, eventos e empresas, com padrão de acabamento, quantidades e prazos combinados por projeto.</p>
+<div class="b"><span class="tag" aria-hidden="true">muitas</span><h3>Grandes quantidades</h3><p>Produção em volume para lojas, restaurantes, eventos e empresas, com padrão de acabamento, quantidades e prazos combinados por projeto.</p>
 <ul><li>Tábuas e peças em escala</li><li>Kits para eventos e presentes corporativos</li><li>Pedidos recorrentes</li><li>Proposta personalizada</li></ul>
 <a class="btn btn-d" data-wa="atacado">Pedir proposta de atacado</a></div>
 </div></div></section>
-<section class="dk" id="parceria" style="padding:var(--s5) 0"><div class="wrap band"><div><h2 style="font-size:clamp(1.9rem,4.5vw,3rem)">Arquitetos, designers de interiores e decoradores</h2><p style="margin-top:12px;opacity:.78;max-width:600px">Somos parceiros de fabricação para projetos personalizados: você desenha, a ART PINOS produz. Atendemos também lojas, restaurantes e eventos, com kits e presentes corporativos em quantidade.</p></div><a class="btn btn-p" data-wa="x" data-m="Olá! Conheci a ART PINOS pelo site e sou arquiteto(a), decorador(a) ou lojista e gostaria de conversar sobre uma parceria.">Falar sobre parceria</a></div></section>
+<section class="dk" id="parceria" style="padding:var(--s5) 0"><div class="wrap band"><div><h2 style="font-size:clamp(1.9rem,4.5vw,3rem)">Arquitetos, designers de interiores e decoradores</h2><p style="margin-top:12px;opacity:.78;max-width:600px">Somos parceiros de fabricação para projetos personalizados: você desenha, a ART PINOS produz. Atendemos também lojas, restaurantes e eventos, com kits e presentes corporativos em quantidade.</p><svg class="trace" id="trace" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true"><path class="d" d="M0 46H600"/><path pathLength="1" d="M0 46H110L132 20H290L300 32H410L432 12H520L540 46H600"/></svg></div><a class="btn btn-p" data-wa="x" data-m="Olá! Conheci a ART PINOS pelo site e sou arquiteto(a), decorador(a) ou lojista e gostaria de conversar sobre uma parceria.">Falar sobre parceria</a></div></section>
 <section id="processo"><div class="wrap">
-<div class="head rv"><h2>Da sua ideia até a peça pronta.</h2><p>Prazo e valores mudam de projeto para projeto, por isso tudo começa pela conversa.</p></div>
+<div class="head rv"><p class="scn">06 — Do risco à peça</p><h2>Da sua ideia até a peça pronta.</h2><p>Prazo e valores mudam de projeto para projeto, por isso tudo começa pela conversa.</p></div>
+<div class="proc"><div class="pvis" aria-hidden="true"><div class="pboard" id="pboard" data-s="1"><span class="pst" id="pst">01 · O risco</span><svg viewBox="0 0 400 310"><g class="psk"><path pathLength="1" d="M58 92H342"/><path pathLength="1" d="M66 96H334V214H66Z"/><path pathLength="1" d="M155 96V214"/><path pathLength="1" d="M245 96V214"/><path pathLength="1" d="M141 155a5 5 0 1 0 .1 0"/><path pathLength="1" d="M231 155a5 5 0 1 0 .1 0"/><path pathLength="1" d="M321 155a5 5 0 1 0 .1 0"/><path pathLength="1" d="M90 214L82 266"/><path pathLength="1" d="M310 214L318 266"/><path pathLength="1" d="M84 250H316"/><path pathLength="1" d="M30 270H372"/></g><g class="pdm"><line x1="66" y1="62" x2="334" y2="62"/><path d="M66 54V70M334 54V70M376 96V266M368 96H384M368 266H384"/><text x="200" y="52">sua medida</text><text x="0" y="0" transform="translate(392 181) rotate(90)">altura</text></g></svg><svg class="ppl" viewBox="0 0 120 40" aria-hidden="true"><rect x="2" y="8" width="116" height="26" rx="7" fill="#72543D"/><rect x="40" y="3" width="40" height="34" rx="5" fill="#2b2522"/><circle cx="20" cy="21" r="7" fill="#FFC857"/><rect x="92" y="13" width="20" height="16" rx="8" fill="#FF9A4D"/></svg><img class="pph" src="img/apar.webp" alt="" width="700" height="684" loading="lazy" decoding="async"><span class="pcap">Aparador de pinus com três portas</span></div></div>
 <div class="stack">
 <div class="sc" style="--i:0"><b>01</b><div><h3>CONVERSA</h3><p>Você conta a ideia, o espaço e o uso. Pode enviar fotos, medidas e referências.</p></div></div>
 <div class="sc" style="--i:1"><b>02</b><div><h3>PLANEJAMENTO</h3><p>Definimos medidas, material e acabamento e enviamos o orçamento.</p></div></div>
 <div class="sc" style="--i:2"><b>03</b><div><h3>PRODUÇÃO</h3><p>A peça é fabricada com cuidado em cada etapa.</p></div></div>
 <div class="sc" style="--i:3"><b>04</b><div><h3>ENTREGA</h3><p>Acabamento final, conferência e entrega ou montagem combinadas com você.</p></div></div>
-</div></div></section>
-<section class="dk" id="sobre"><div class="wrap">
-<div class="rv" style="max-width:720px"><h2>Cada peça começa com uma conversa.</h2>
+</div></div></div></section>
+<section class="dk" id="sobre"><div class="wrap"><div class="pin7">
+<div class="rv" style="max-width:720px"><p class="scn">07 — O pinus</p><h2>Cada peça começa com uma conversa.</h2>
 <p style="margin-top:22px;opacity:.75">A ART PINOS desenvolve cada peça com você: entendemos o espaço, o uso e o seu gosto, e só então a madeira ganha forma. O resultado é um objeto único, funcional e feito para fazer parte da sua história.</p>
 <h3 style="margin-top:36px;font-size:1.7rem">Por que pinus?</h3><p style="margin-top:10px;opacity:.75">O pinus é uma madeira de cultivo, clara, leve e fácil de trabalhar. Isso permite acabamento fino e peças sob medida, e é o que a nossa marca defende: sustentabilidade e a arte em pinus. Também fazemos móveis planejados em outros materiais e a montagem, então você resolve tudo no mesmo lugar.</p></div>
+<div class="rings" aria-hidden="true"><svg id="rg" viewBox="-100 -100 200 200"></svg><span>madeira de cultivo</span></div></div>
 <div class="stats rv">
 <div><h3>Criatividade</h3><p>Soluções pensadas para cada necessidade.</p></div>
 <div><h3>Personalização</h3><p>Projetos que respeitam suas ideias.</p></div>
 <div><h3>Cuidado</h3><p>Atenção aos detalhes em cada peça.</p></div>
 </div></div></section>
-<section id="duvidas"><div class="wrap"><div class="head"><h2>Dúvidas frequentes</h2></div><div class="faq">
+<section id="duvidas"><div class="wrap"><div class="head"><p class="scn">08 — Dúvidas</p><h2>Dúvidas frequentes</h2></div><div class="faq">
 <details><summary>Vocês trabalham só com pinus?</summary><p>Pinus é a nossa especialidade e prioridade. Também fazemos móveis planejados em outros materiais e a montagem. Conte o que você precisa e dizemos o melhor caminho.</p></details>
 <details><summary>Quanto tempo leva para ficar pronto?</summary><p>Depende do projeto: tamanho, acabamento e quantidade. Informamos o prazo na conversa, depois de entender o que você precisa.</p></details>
 <details><summary>Como funciona o orçamento?</summary><p>Você conta a ideia e as medidas, e nós avaliamos o projeto e respondemos pelo WhatsApp. Cada peça é única, então o valor é calculado caso a caso.</p></details>
@@ -415,7 +579,7 @@ section{padding:var(--s6) 0}.head{margin-bottom:var(--s4)}.final{padding:var(--s
 <details><summary>Posso ver como a peça vai ficar antes de pedir?</summary><p>Pode montar uma simulação no <a href="#medida">configurador 3D</a> e enviar para a gente pelo WhatsApp. É uma visualização ilustrativa: medidas, materiais e acabamento finais são confirmados no orçamento.</p></details>
 <details><summary>Onde fica a ART PINOS?</summary><p>Somos um estúdio de marcenaria em Fortaleza, CE. A localização está no <a class="mpl" target="_blank" rel="noopener">Google Maps</a>, e o atendimento é direto pelo WhatsApp.</p></details>
 </div></div></section>
-<section id="orcamento" style="background:var(--bege)"><div class="wrap"><div class="head"><h2>Conte sua ideia.</h2><p>Quanto mais detalhes, mais preciso o orçamento. Ao enviar, o WhatsApp abre com o seu pedido já escrito e você conversa direto com a ART PINOS.</p></div>
+<section id="orcamento"><div class="wrap"><div class="head"><p class="scn">09 — A ficha</p><h2>Conte sua ideia.</h2><p>Quanto mais detalhes, mais preciso o orçamento. Ao enviar, o WhatsApp abre com o seu pedido já escrito e você conversa direto com a ART PINOS.</p></div>
 <form id="bf" class="bf"><label>Seu nome<input name="n" autocomplete="name"></label>
 <label>O que você quer<select name="t" id="ft" required><option>Móvel em pinus</option><option>Móvel planejado (outros materiais)</option><option>Montagem de móveis</option><option>Tábua personalizada</option><option>Cenário ou projeto fotográfico</option><option>Peça artística ou decorativa</option><option>Móvel ou cozinha infantil</option><option>Atacado ou produção em escala</option><option>Outro projeto personalizado</option></select></label>
 <label>Para quem é<select name="p"><option>Minha casa</option><option>Minha empresa ou loja</option><option>Evento</option><option>Revenda</option><option>Projeto de cliente (arquitetura/decoração)</option></select></label>
@@ -425,7 +589,7 @@ section{padding:var(--s6) 0}.head{margin-bottom:var(--s4)}.final{padding:var(--s
 <label class="full">Detalhes da ideia<textarea name="d" id="fdt" rows="4" placeholder="Onde vai ficar, cor ou acabamento desejado, referências..."></textarea></label>
 <button class="btn btn-d full" type="submit">Enviar pedido pelo WhatsApp</button><p class="note full" style="color:#5b5247">Seus dados são usados apenas para atender o seu pedido pelo WhatsApp.</p><p class="note full" id="fst" aria-live="polite" style="color:#5b5247"></p></form></div></section>
 <section id="local"><div class="wrap lcg">
-<div class="lct"><h2>Onde a ART PINOS está.</h2><p class="lcp">Um estúdio de marcenaria em Fortaleza, CE, especializado em pinus. O atendimento é direto pelo WhatsApp, e a entrega ou montagem são combinadas com você em cada projeto.</p>
+<div class="lct"><p class="scn">10 — Onde</p><h2>Onde a ART PINOS está.</h2><p class="lcp">Um estúdio de marcenaria em Fortaleza, CE, especializado em pinus. O atendimento é direto pelo WhatsApp, e a entrega ou montagem são combinadas com você em cada projeto.</p>
 <dl class="lcl">
 <div><dt>Onde</dt><dd>Fortaleza, CE<br><a class="mpl" target="_blank" rel="noopener">Ver no Google Maps</a></dd></div>
 <div><dt>Atendimento</dt><dd>Direto pelo WhatsApp<br><a data-wa="geral">(85) 98844-3183</a></dd></div>
@@ -441,6 +605,7 @@ section{padding:var(--s6) 0}.head{margin-bottom:var(--s4)}.final{padding:var(--s
 <div class="cta-row"><a class="btn btn-d" data-wa="orcamento">Solicitar orçamento pelo WhatsApp</a><a class="btn btn-o" id="ig" target="_blank" rel="noopener">Instagram</a><a class="btn btn-o" id="mp" target="_blank" rel="noopener">Como chegar</a></div><p style="margin-top:22px;font-weight:600;color:#171715">WhatsApp: (85) 98844-3183</p>
 </div></div></section>
 <a id="fab" data-wa="orcamento" aria-label="Pedir orçamento pelo WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 20.5l1.7-5.5A8.4 8.4 0 1 1 21 11.5z"/></svg>Pedir orçamento</a>
+<button type="button" class="pause" id="pz"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2v8M9 2v8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Pausar movimento</span></button>
 </main>
 <footer><div class="wrap">
 <div class="fg">
@@ -501,8 +666,7 @@ const ph=(k,img,al="")=>`<div class="ph"><svg viewBox="0 0 200 200" role="img" a
 const $=s=>document.querySelector(s);
 const wa=m=>`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(m)}`;
 $("#yr").textContent=new Date().getFullYear();
-$("#tilt").innerHTML=`${CONFIG.heroImg?"":`<svg viewBox="0 0 200 200" aria-hidden="true">${ART.tabua}</svg>`}${CONFIG.heroImg?"":`<div class="dim"><span>sua medida</span></div>`}${CONFIG.heroImg?`<img class="ph0" src="${CONFIG.heroImg}" alt="Tábua de pinus em formato de folha com salada de frutas, sobre um tronco com pinhas" width="860" height="1060" fetchpriority="high" decoding="async" onerror="this.remove()">`:""}`;
-const railHTML=L=>L.map((c,i)=>`<a class="lc" data-wa="x" data-m="Olá! Conheci a ART PINOS pelo site e tenho interesse em: ${c.name}.">${ph(c.art,c.img,c.name)}<small class="mt">${c.m==="pinus"?"Em pinus":"Planejado"}</small><div class="tx"><h3>${c.name}</h3><p>${c.desc}</p><span class="go">Quero algo assim</span></div></a>`).join("");
+const railHTML=L=>L.map((c,i)=>`<a class="lc" data-wa="x" data-m="Olá! Conheci a ART PINOS pelo site e tenho interesse em: ${c.name}.">${ph(c.art,c.img,c.name)}<b class="no" aria-hidden="true">Nº ${String(i+1).padStart(2,"0")}</b><small class="mt">${c.m==="pinus"?"Em pinus":"Planejado"}</small><div class="tx"><h3>${c.name}</h3><p>${c.desc}</p><span class="go">Quero algo assim</span></div></a>`).join("");
 function showRail(f){$("#rail").innerHTML=railHTML(f==="all"?LINES:LINES.filter(c=>c.m===f));bindWa();rail.scrollTo({left:0})}
 $("#rc").innerHTML=[["all","Todos"],["pinus","Em pinus"],["plan","Planejados e outros"]].map(([k,n],i)=>`<button class="chip${i?"":" on"}" data-k="${k}">${n}</button>`).join("");
 $("#rc").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;document.querySelectorAll("#rc .chip").forEach(x=>x.classList.toggle("on",x===b));showRail(b.dataset.k)});
@@ -524,31 +688,12 @@ rail.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse")return;dn=1;m
 addEventListener("pointermove",e=>{if(!dn)return;const d=e.clientX-sx;if(Math.abs(d)>5)mv=1;rail.scrollLeft=sl-d});
 addEventListener("pointerup",()=>{if(dn){dn=0;rail.style.scrollSnapType=""}});
 rail.addEventListener("click",e=>{if(mv){e.preventDefault();mv=0}},true);
-if(matchMedia("(hover:hover)").matches&&!matchMedia("(prefers-reduced-motion:reduce)").matches){
- const h=$("#inicio"),t=$("#tilt");
- h.addEventListener("pointermove",e=>{h.style.setProperty("--mx",e.clientX+"px");h.style.setProperty("--my",e.clientY+"px")});
- t.addEventListener("pointermove",e=>{const r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;t.style.transform=`perspective(900px) rotateY(${x*14}deg) rotateX(${-y*14}deg)`});
- t.addEventListener("pointerleave",()=>t.style.transform="");
-}
 
 
 $("#bf").addEventListener("submit",e=>{e.preventDefault();const f=new FormData(e.target);
  const L=[["Nome",f.get("n")],["Quero",f.get("t")],["Para",f.get("p")],["Prazo desejado",f.get("z")],["Quantidade",f.get("q")],["Medidas aproximadas",f.get("m")],["Detalhes",f.get("d")]].filter(x=>x[1]).map(x=>`${x[0]}: ${x[1]}`);
  const u=wa("Olá! Conheci a ART PINOS pelo site e gostaria de um orçamento.\n\n"+L.join("\n"));const w=window.open(u,"_blank");if(!w)location.href=u;else w.opener=null;$("#fst").innerHTML='Abrimos o WhatsApp com o seu pedido. Se ele não abriu, <a href="'+u+'" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:700">toque aqui para abrir o WhatsApp</a>.'});
 
-(()=>{const c=$("#grain"),x=c.getContext("2d"),hero=$("#inicio"),N=innerWidth<700?34:56;
-const rm=matchMedia("(prefers-reduced-motion:reduce)").matches;let on=true,last=0,t=0;
-const K={x:.7,y:.45,tx:.7,ty:.45};function size(){const d=Math.min(devicePixelRatio||1,1.5);c.width=hero.clientWidth*d;c.height=hero.clientHeight*d;x.setTransform(d,0,0,d,0,0)}
-function draw(){const W=hero.clientWidth,H=hero.clientHeight,kx=K.x*W,ky=K.y*H;x.clearRect(0,0,W,H);
- for(let i=0;i<N;i++){const y0=i/N*H*1.1-H*.05;x.beginPath();
-  for(let p=-10;p<=W+10;p+=14){
-   const dx=p-kx,dy=y0-ky,g=Math.exp(-dx*dx/(2*(W*.13)**2)-dy*dy/(2*(H*.17)**2));
-   const y=y0+Math.sin(p*.004+t*.35+i*.12)*10+Math.sin(p*.011-t*.2+i*.3)*4+(y0<ky?-1:1)*g*50*(1+.1*Math.sin(t*.4));
-   p===-10?x.moveTo(p,y):x.lineTo(p,y)}
-  x.strokeStyle=`rgba(255,${170+(i%5)*12},87,${.05+((i*37)%10)/110})`;x.lineWidth=i%7?1:2;x.stroke()}}
-function loop(ts){requestAnimationFrame(loop);if(!on||ts-last<33)return;last=ts;t=ts/1000;K.x+=(K.tx-K.x)*.08;K.y+=(K.ty-K.y)*.08;draw()}
-hero.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;const r=hero.getBoundingClientRect();K.tx=(e.clientX-r.left)/r.width;K.ty=(e.clientY-r.top)/r.height});size();draw();addEventListener("resize",()=>{size();draw()});
-if(!rm){new IntersectionObserver(e=>on=e[0].isIntersecting).observe(hero);document.addEventListener("visibilitychange",()=>on=!document.hidden);requestAnimationFrame(loop)}})();
 
 /* Vitrine do portfólio, em ordem de exibição (curadoria): [filtro, foto, legenda, texto alternativo].
    A galeria preenche coluna por coluna; a ordem foi ajustada para que as peças mais fortes fiquem no topo de cada coluna. */
@@ -576,10 +721,7 @@ const GK={tab:"Tábuas e mesa posta",dec:"Peças decorativas",mov:"Móveis"};
  ["mov","guarda","Guarda-roupa de seis portas"]     -> foto escura, com roupa de cama e parede manchada no canto; continua no card "Armários".
  ["tab","tab_mesa","Mesa posta com tábuas individuais"] -> repete a mesma mesa posta ("Porque Ele vive!") da foto tab_prato, que mostra a peça mais de perto. */
 let GL=GA,gi=0;
-function showGal(f){GL=f==="all"?GA:GA.filter(g=>g.k===f);$("#gal").innerHTML=GL.map((g,n)=>`<button class="gi" data-n="${n}" aria-label="Ampliar: ${g.c}"><img src="${IMG[g.i]}" alt="${g.a}" width="${IMS[g.i][0]}" height="${IMS[g.i][1]}" loading="lazy" decoding="async"><span class="cap" aria-hidden="true">${g.c}</span></button>`).join("");window.reveal&&reveal(document.querySelectorAll("#gal .gi"),6)}
-$("#gf").innerHTML=[["all","Todas"],["tab",GK.tab],["dec",GK.dec],["mov",GK.mov]].map(([k,n],i)=>`<button class="chip${i?"":" on"}" data-k="${k}">${n}<span class="cnt">${k==="all"?GA.length:GA.filter(g=>g.k===k).length}</span></button>`).join("");
-$("#gf").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;document.querySelectorAll("#gf .chip").forEach(x=>x.classList.toggle("on",x===b));showGal(b.dataset.k)});
-showGal("all");
+let showGal=()=>{};
 const lb=$("#lb2");let from=null;
 function openL(n,dir){gi=(n+GL.length)%GL.length;const g=GL[gi],im=$("#lbi");im.classList.remove("in");im.style.setProperty("--dx",(dir||0)*24+"px");
  requestAnimationFrame(()=>{im.onload=()=>im.classList.add("in");im.src=IMG[g.i];im.alt=g.a;if(im.complete)im.classList.add("in")});
@@ -587,7 +729,7 @@ function openL(n,dir){gi=(n+GL.length)%GL.length;const g=GL[gi],im=$("#lbi");im.
  $("#lbw").href=wa("Olá! Vi no portfólio do site da ART PINOS a peça \""+g.c+"\" e quero uma peça assim.");
  $("#lbs").innerHTML=GL.map((x,k)=>`<button type="button" data-n="${k}" aria-label="${x.c}"${k===gi?' aria-current="true"':""}><img src="${IMG[x.i]}" alt="" loading="lazy" decoding="async"></button>`).join("");
  const cur=$("#lbs [aria-current]");cur&&cur.scrollIntoView({block:"nearest",inline:"center"})}
-$("#gal").addEventListener("click",e=>{const b=e.target.closest(".gi");if(!b)return;from=b;openL(+b.dataset.n);lb.classList.add("on");document.body.style.overflow="hidden";lb.querySelector(".x").focus()});
+$("#gal").addEventListener("click",e=>{const b=e.target.closest(".gi");if(!b)return;from=b;openL(GL.indexOf(GA[+b.dataset.i]));lb.classList.add("on");document.body.style.overflow="hidden";lb.querySelector(".x").focus()});
 function closeL(){lb.classList.remove("on");document.body.style.overflow="";from&&from.focus()}
 lb.querySelector(".x").onclick=closeL;lb.querySelector(".pv").onclick=()=>openL(gi-1,-1);lb.querySelector(".nx").onclick=()=>openL(gi+1,1);$("#lbs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)openL(+b.dataset.n,+b.dataset.n>gi?1:-1)});
 lb.addEventListener("click",e=>{if(e.target===lb)closeL()});
@@ -801,16 +943,167 @@ function load3(){if(load3.d)return;load3.d=1;const ng=$("#nogl"),cc=document.que
 new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();load3()}},{rootMargin:"900px"}).observe($("#medida"));
 
 
-/* ===== Rodada 2: movimento (desligado para quem pede movimento reduzido) ===== */
-(()=>{const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
- const ro=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");ro.unobserve(x.target)}}),{threshold:.08,rootMargin:"0px 0px -6% 0px"});
- window.reveal=(els,mod=4)=>[...els].forEach((el,i)=>{el.classList.add("rv");el.style.setProperty("--rd",i%mod);if(RM)el.classList.add("in");else ro.observe(el)});
- document.querySelectorAll(".duo.rv,.stats.rv").forEach(x=>{x.classList.remove("rv");x.classList.add("in")});
- [["main .head",1],[".facts p",4],[".duo>div",2],[".stats>div",3],["#parceria .band>*",2],[".stack .sc",1],[".faq details",6],[".bf",1],[".lct",1],[".lcm",1],[".fg>div",4],[".cfg>*",2],["#rail .lc",4]].forEach(([s,m])=>reveal(document.querySelectorAll(s),m));
- reveal(document.querySelectorAll("#gal .gi"),6);
- const oldRail=showRail;showRail=f=>{oldRail(f);reveal(document.querySelectorAll("#rail .lc"),4)};
- document.querySelectorAll(".faq details").forEach(d=>d.addEventListener("toggle",()=>{if(d.open&&!RM){const p=d.querySelector("p");p.animate([{opacity:0,transform:"translateY(-8px)"},{opacity:1,transform:"none"}],{duration:420,easing:"cubic-bezier(.2,.7,.2,1)"})}}));
- if(!RM){const st=$("#hstage");let tk=0;addEventListener("scroll",()=>{if(tk)return;tk=1;requestAnimationFrame(()=>{tk=0;const y=Math.min(scrollY,900);st.style.transform=`translate3d(0,${y*.08}px,0)`})},{passive:true})}
+/* ===== Rodada 3: a bancada — motor das cenas (plaina, trena, bancada, risco, anéis) =====
+   Movimento contínuo também para quem usa "reduzir movimento" (padrão do estúdio);
+   o botão "Pausar movimento" congela tudo o que se move sozinho. Nenhuma foto é escalada. */
+(()=>{
+const H=document.documentElement,mq=matchMedia("(max-width:860px)"),$$=s=>[...document.querySelectorAll(s)];
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=t=>1-Math.pow(1-t,3);
+const rnd=s=>()=>(s=(s*16807)%2147483647)/2147483647;
+const jump=top=>{const o=H.style.scrollBehavior;H.style.scrollBehavior="auto";scrollTo(0,top);H.style.scrollBehavior=o};
+/* --- pausar movimento (WCAG 2.2.2) --- */
+let paused=false;const pz=$("#pz");
+const setP=v=>{paused=v;H.classList.toggle("paused",v);pz.querySelector("span").textContent=v?"Retomar movimento":"Pausar movimento";try{localStorage.setItem("ap-pause",v?"1":"0")}catch(e){}};
+try{setP(localStorage.getItem("ap-pause")==="1")}catch(e){setP(false)}
+pz.onclick=()=>setP(!paused);
+
+/* --- madeira desenhada em código: veio longo, catedral e nós (nada de textura de banco) --- */
+function wood(W,Hh,seed,vertical,s){
+ const c=document.createElement("canvas");c.width=W;c.height=Hh;const x=c.getContext("2d"),R=rnd(seed);
+ let cw=W,cl2=Hh;if(!vertical){x.setTransform(0,1,1,0,0,0);cw=Hh;cl2=W}
+ const g=x.createLinearGradient(0,0,cw,0);g.addColorStop(0,"#DDB27A");g.addColorStop(.45,"#F0D19E");g.addColorStop(.7,"#EBC992");g.addColorStop(1,"#DFB57D");x.fillStyle=g;x.fillRect(0,0,cw,cl2);
+ for(let i=0;i<18;i++){x.fillStyle=R()<.5?`rgba(206,150,88,${.05+R()*.09})`:`rgba(250,228,186,${.06+R()*.1})`;x.fillRect(R()*cw,0,3*s+R()*cw*.07,cl2)}
+ const K=[0,1].map(()=>({x:cw*(.2+R()*.6),y:cl2*(.15+R()*.7),r:cw*(.02+R()*.018)}));
+ const N=Math.round(cw/(6.5*s));
+ for(let i=0;i<N;i++){const x0=i/N*cw+R()*3*s,ph=R()*6;x.beginPath();
+  for(let y=-10;y<=cl2+10;y+=5*s){let X=x0+Math.sin(y/(170*s)+ph)*3*s+Math.sin(y/(47*s)+ph*2)*1.1*s;
+   for(const k of K){const dy=(y-k.y)/(k.r*3.2),dx=(X-k.x)/(k.r*3.4);X+=Math.sign(X-k.x||1)*k.r*1.9*Math.exp(-dy*dy-dx*dx)}
+   y<-5?x.moveTo(X,y):x.lineTo(X,y)}
+  x.strokeStyle=`rgba(150,94,44,${.1+R()*.26})`;x.lineWidth=(.5+R()*1.5)*s;x.stroke()}
+ const ax=cw*(.38+R()*.24),ay=cl2*(.18+R()*.25);
+ for(let k=1;k<=11;k++){const top=ay+k*cl2*.028,sp=k*cw*.021;x.beginPath();
+  for(let t=-1;t<=1.001;t+=.04){const X=ax+t*sp*3+Math.sin(t*4+k)*1.5*s,Y=top+t*t*cl2*.4;t<-.99?x.moveTo(X,Y):x.lineTo(X,Y)}
+  x.strokeStyle=`rgba(140,84,38,${.18+R()*.22})`;x.lineWidth=(.8+R()*1.6)*s;x.stroke();
+  for(const sg of[-1,1]){x.beginPath();x.moveTo(ax+sg*sp*3,top+cl2*.4);for(let y=top+cl2*.4;y<=cl2+8;y+=6*s)x.lineTo(ax+sg*sp*3+Math.sin(y/(90*s)+k)*2*s,y);x.stroke()}}
+ for(const k of K){const rg=x.createRadialGradient(k.x,k.y,0,k.x,k.y,k.r*1.4);rg.addColorStop(0,"rgba(92,52,22,.85)");rg.addColorStop(.55,"rgba(130,78,34,.55)");rg.addColorStop(1,"rgba(150,94,44,0)");x.fillStyle=rg;x.beginPath();x.ellipse(k.x,k.y,k.r*1.4,k.r*2,0,0,7);x.fill();
+  for(let r=1;r<4;r++){x.strokeStyle=`rgba(110,64,28,${.35-r*.07})`;x.lineWidth=s;x.beginPath();x.ellipse(k.x,k.y,k.r*(.5+r*.45),k.r*(.8+r*.6),0,0,7);x.stroke()}}
+ const sh=x.createLinearGradient(0,0,cw,cl2*.6);sh.addColorStop(0,"rgba(255,255,255,.14)");sh.addColorStop(.5,"rgba(255,255,255,0)");sh.addColorStop(1,"rgba(255,240,210,.08)");x.fillStyle=sh;x.fillRect(0,0,cw,cl2);
+ return c}
+/* --- a tábua bruta: marcas de serra, fiapos, poeira e o risco a lápis "sua medida" --- */
+function rough(W,Hh,s,base){
+ const c=document.createElement("canvas");c.width=W;c.height=Hh;const x=c.getContext("2d"),R=rnd(99);
+ x.fillStyle="#9A7C5C";x.fillRect(0,0,W,Hh);x.globalAlpha=.22;x.drawImage(base,0,0);x.globalAlpha=1;
+ const g=x.createLinearGradient(0,0,W,Hh);g.addColorStop(0,"rgba(70,56,44,.5)");g.addColorStop(.5,"rgba(118,104,88,.22)");g.addColorStop(1,"rgba(60,46,34,.55)");x.fillStyle=g;x.fillRect(0,0,W,Hh);
+ for(let i=0;i<W*Hh/(70*s*s);i++){x.fillStyle=R()<.55?`rgba(58,40,26,${R()*.2})`:`rgba(232,212,180,${R()*.14})`;x.fillRect(R()*W,R()*Hh,(1+R()*2)*s,(1+R()*1.4)*s)}
+ for(let y=-W;y<Hh+W;y+=(10+R()*6)*s){x.strokeStyle=`rgba(52,36,24,${.07+R()*.12})`;x.lineWidth=(.8+R()*1.2)*s;x.beginPath();x.arc(W*1.7,y,W*1.85,Math.PI*.83,Math.PI*1.17);x.stroke()}
+ for(let i=0;i<W*Hh/(900*s*s);i++){const X=R()*W,Y=R()*Hh;x.strokeStyle=`rgba(${R()<.5?"235,215,185":"60,42,28"},${.15+R()*.2})`;x.lineWidth=.7*s;x.beginPath();x.moveTo(X,Y);x.quadraticCurveTo(X+(R()-.5)*6*s,Y+4*s,X+(R()-.5)*8*s,Y+(6+R()*8)*s);x.stroke()}
+ x.strokeStyle="rgba(44,42,40,.82)";x.fillStyle="rgba(44,42,40,.85)";x.lineWidth=1.7*s;x.lineCap="round";
+ const y1=Hh*.6,a=W*.14,b=W*.86;x.beginPath();x.moveTo(a,y1);x.lineTo(b,y1);x.moveTo(a,y1-9*s);x.lineTo(a,y1+9*s);x.moveTo(b,y1-9*s);x.lineTo(b,y1+9*s);
+ x.moveTo(a+10*s,y1-5*s);x.lineTo(a,y1);x.lineTo(a+10*s,y1+5*s);x.moveTo(b-10*s,y1-5*s);x.lineTo(b,y1);x.lineTo(b-10*s,y1+5*s);x.stroke();
+ x.font=`italic 500 ${Math.round(W*.075)}px Fraunces, Georgia, serif`;x.textAlign="center";x.save();x.translate(W/2,y1-14*s);x.rotate(-.025);x.fillText("sua medida",0,0);x.restore();
+ const tx=W*.5,ty=Hh*.25,ts=W*.1;x.lineWidth=2*s;x.beginPath();x.moveTo(tx,ty-ts);x.lineTo(tx+ts*.9,ty+ts*.6);x.moveTo(tx,ty-ts);x.lineTo(tx-ts*.9,ty+ts*.6);x.stroke();
+ x.lineWidth=1.3*s;x.beginPath();x.moveTo(W*.1,Hh*.86);x.lineTo(W*.3,Hh*.84);x.stroke();
+ const e=x.createLinearGradient(0,0,W,0);e.addColorStop(0,"rgba(40,28,18,.35)");e.addColorStop(.08,"rgba(40,28,18,0)");e.addColorStop(.92,"rgba(40,28,18,0)");e.addColorStop(1,"rgba(40,28,18,.35)");x.fillStyle=e;x.fillRect(0,0,W,Hh);
+ return c}
+
+/* madeira das outras cenas (risco e mapa) */
+try{H.style.setProperty("--plank",`url(${wood(900,640,11,false,1).toDataURL("image/jpeg",.8)})`)}catch(e){}
+
+/* ===== CENA 01 · A TÁBUA: aplainar por rolagem, arrasto, toque ou teclado ===== */
+const hero=$("#inicio"),board=$("#board"),cv=$("#plank"),ctx=cv.getContext("2d"),plane=$("#plane"),piece=$("#piece"),
+ lt=$("#lema text"),lu=$("#lema .ul"),tI=$("#tape i"),tB=$("#tape b"),hint=$("#hhint");
+let BW=0,BH=0,S=1,SM,RG,pt=0,prevPP=0,shav=[],heroOn=true,amb=0,lastTs=0,lastCm=-1,lastAria=-1;
+function size(){const r=board.getBoundingClientRect();if(Math.abs(r.width-BW)<2&&Math.abs(r.height-BH)<2&&SM)return;BW=r.width;BH=r.height;if(!BW||!BH)return;
+ S=Math.min(devicePixelRatio||1,2);cv.width=Math.round(BW*S);cv.height=Math.round(BH*S);SM=wood(cv.width,cv.height,7,true,S);RG=rough(cv.width,cv.height,S,SM)}
+const span=()=>Math.max(1,hero.offsetHeight-innerHeight);
+const prog=()=>cl(-hero.getBoundingClientRect().top/span());
+function curl(x0,y0){const sd=x0<cv.width/2?-1:1;shav.push({x:x0,y:y0,vx:sd*(.6+Math.random()*2.6)*S,vy:-(1.5+Math.random()*3)*S,r:(5+Math.random()*7)*S,a:Math.random()*6,va:(Math.random()-.5)*.25,l:1,w:(2+Math.random()*2.5)*S})}
+function drawHero(ts){
+ if(!SM)return;const p=prog();pt+=(p-pt)*.2;if(Math.abs(p-pt)<.0004)pt=p;
+ const pp=cl(pt/.7),Y=pp*cv.height,W=cv.width,Hc=cv.height;
+ ctx.drawImage(SM,0,0);
+ if(Y<Hc){ctx.drawImage(RG,0,Y,W,Hc-Y,0,Y,W,Hc-Y);ctx.fillStyle="rgba(36,24,14,.38)";ctx.fillRect(0,Y,W,2*S);ctx.fillStyle="rgba(255,246,226,.5)";ctx.fillRect(0,Y-1.5*S,W,1.5*S)}
+ if(pp>0&&pp<1){const h=Math.min(Y,90*S),g=ctx.createLinearGradient(0,Y-h,0,Y);g.addColorStop(0,"rgba(255,250,236,0)");g.addColorStop(1,"rgba(255,250,236,.32)");ctx.fillStyle=g;ctx.fillRect(0,Y-h,W,h)}
+ const sx=((amb*.11)%1.7-.35)*W,sg=ctx.createLinearGradient(sx-W*.3,0,sx+W*.3,W*.35);sg.addColorStop(0,"rgba(255,247,228,0)");sg.addColorStop(.5,"rgba(255,247,228,.16)");sg.addColorStop(1,"rgba(255,247,228,0)");ctx.fillStyle=sg;ctx.fillRect(0,0,W,Math.max(Y,0));
+ const dpp=pp-prevPP;prevPP=pp;
+ if(dpp>0&&pp<1){const n=Math.min(7,Math.ceil(dpp*BH/4));for(let i=0;i<n;i++)curl(Math.random()*W,Y-4*S)}
+ if(!paused&&pp<.002&&Math.random()<.018)curl(W*(.2+Math.random()*.6),4*S);
+ if(shav.length>90)shav.splice(0,shav.length-90);
+ for(const c of shav){c.x+=c.vx;c.y+=c.vy;c.vy+=.14*S;c.a+=c.va;c.l-=.016;
+  ctx.save();ctx.globalAlpha=cl(c.l*1.4);ctx.translate(c.x,c.y);ctx.rotate(c.a);ctx.lineCap="round";
+  ctx.beginPath();for(let k=0;k<=26;k++){const th=k*.36,rr=c.r*(1-k/26*.78),X=Math.cos(th)*rr,Y=Math.sin(th)*rr*.8;k?ctx.lineTo(X,Y):ctx.moveTo(X,Y)}
+  ctx.strokeStyle="#F6DEAE";ctx.lineWidth=c.w;ctx.stroke();ctx.strokeStyle="rgba(170,112,56,.75)";ctx.lineWidth=.8*S;ctx.stroke();ctx.restore()}
+ shav=shav.filter(c=>c.l>0&&c.y<Hc+40*S);
+ const bob=(!paused&&pp<.002)?Math.sin(amb*2.4)*5:0,PH=plane.offsetHeight;
+ plane.style.transform=`translate3d(0,${pp*BH-PH/2+bob}px,0) rotate(${(-.8+Math.sin(amb*1.3)*.6*(paused?0:1)).toFixed(2)}deg)`;
+ plane.style.opacity=1-cl((pt-.7)/.07);
+ tI.style.transform=`scaleY(${pp})`;tB.style.top=(pp*100)+"%";const cm=Math.round(pp*100);if(cm!==lastCm){lastCm=cm;tB.textContent=cm+" cm"}
+ const q=ease(cl((pt-.56)/.3));piece.style.clipPath=`inset(0 0 ${((1-q)*100).toFixed(2)}% 0 round 4px)`;piece.style.transform=`translate3d(0,${((1-q)*-16).toFixed(1)}px,0) rotate(${((1-q)*-1.6).toFixed(2)}deg)`;
+ const r=cl((pt-.8)/.16);lt.style.strokeDashoffset=900*(1-r);lt.style.fillOpacity=cl((pt-.92)/.07);lu.style.strokeDashoffset=1-r;
+ hint.style.opacity=1-cl(pt/.05);
+ const av=Math.round(p*100);if(av!==lastAria){lastAria=av;plane.setAttribute("aria-valuenow",av);plane.setAttribute("aria-valuetext",av<2?"tábua bruta":av<70?`aplainando: ${av}%`:"tábua aplainada, peça revelada")}}
+/* arrasto da plaina (toque e mouse) e da tábua (mouse); o toque na tábua rola a página normalmente */
+let drag=null;
+const down=(el,e)=>{drag={y:e.clientY,s:scrollY};try{el.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault();plane.classList.add("grab")};
+plane.addEventListener("pointerdown",e=>down(plane,e));
+board.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"&&e.button===0&&e.target!==plane&&!plane.contains(e.target))down(board,e)});
+addEventListener("pointermove",e=>{if(!drag||!BH)return;jump(drag.s+(e.clientY-drag.y)/BH*.7*span())},{passive:true});
+const up=()=>{drag=null;plane.classList.remove("grab")};addEventListener("pointerup",up);addEventListener("pointercancel",up);
+plane.addEventListener("keydown",e=>{const st={ArrowDown:.05,ArrowRight:.05,ArrowUp:-.05,ArrowLeft:-.05,PageDown:.2,PageUp:-.2,Home:-2,End:2}[e.key];if(st==null)return;e.preventDefault();scrollTo({top:hero.offsetTop+cl(prog()+st)*span(),behavior:"smooth"})});
+hint.addEventListener("click",()=>scrollTo({top:hero.offsetTop+.75*span(),behavior:"smooth"}));
+new IntersectionObserver(e=>heroOn=e[0].isIntersecting).observe(hero);
+/* no celular, o texto de apoio e os botões ficam logo depois da tábua */
+const hend=$("#hend"),htx=$(".htx");
+const place=()=>{if(mq.matches){if(hend.parentNode===htx){hero.after(hend);hend.classList.add("out","wrap")}}else if(hend.parentNode!==htx){htx.insertBefore(hend,hint);hend.classList.remove("out","wrap")}};
+mq.addEventListener?mq.addEventListener("change",place):mq.addListener(place);place();
+
+/* ===== CENA 02 · AS LINHAS: trena acompanha o trilho ===== */
+const rt=$("#rtape");rt.innerHTML='<div class="rti"></div>';const rti=rt.firstChild;
+const rtl=()=>{const w=rail.scrollWidth;rti.style.width=w+"px";rti.innerHTML=Array.from({length:Math.ceil(w/50)+1},(_,i)=>`<span style="left:${i*50}px">${i*5}</span>`).join("")};
+const rts=()=>rti.style.transform=`translate3d(${-rail.scrollLeft}px,0,0)`;
+rail.addEventListener("scroll",rts,{passive:true});rtl();
+const _sr=showRail;showRail=f=>{_sr(f);rtl();rts();revealAll($$("#rail .lc"),"drop")};
+
+/* ===== CENA 03 · A BANCADA: peças presas com fita crepe, sem grade ===== */
+const gal=$("#gal");
+function lay(){const W=gal.clientWidth;if(!W)return;const ln=W<560?2:W<980?3:4,g=W<560?12:24,lw=(W-(ln-1)*g)/ln,hs=Array(ln).fill(0);
+ const vis=[...gal.children].filter(b=>!b.classList.contains("off"));
+ vis.forEach((b,k)=>{b._sp=k===0?2:1;b.style.width=(lw*b._sp+g*(b._sp-1))+"px"});
+ const hh=vis.map(b=>b.offsetHeight);
+ vis.forEach((b,k)=>{const sp=b._sp;let best=0,bh=1e9;for(let c=0;c<=ln-sp;c++){const m=Math.max(...hs.slice(c,c+sp));if(m<bh-1){bh=m;best=c}}
+  const R=rnd(+b.dataset.i*97+13),jx=(R()-.5)*(ln>2?16:6),jy=R()*(ln>2?14:8),rot=(R()-.5)*(ln>2?4:3);
+  b.style.transform=`translate3d(${(best*(lw+g)+jx).toFixed(1)}px,${(bh+jy).toFixed(1)}px,0) rotate(${rot.toFixed(2)}deg)`;
+  for(let c=best;c<best+sp;c++)hs[c]=bh+jy+hh[k]+g+(ln>2?16:12)});
+ gal.style.height=Math.max(...hs)+"px"}
+gal.innerHTML=GA.map((g,n)=>`<button type="button" class="gi" data-i="${n}" style="--i:${n}" aria-label="Nº ${String(n+1).padStart(2,"0")} ${g.c} (ampliar foto)"><span class="gin" style="--tt:${n%3?(n%2?3:-2):-4}deg"><img src="${IMG[g.i]}" alt="${g.a}" width="${IMS[g.i][0]}" height="${IMS[g.i][1]}" loading="lazy" decoding="async"><span class="gcap"><i>Nº ${String(n+1).padStart(2,"0")}</i> ${g.c}</span></span></button>`).join("");
+showGal=f=>{GL=f==="all"?GA:GA.filter(g=>g.k===f);[...gal.children].forEach(b=>{const on=GL.includes(GA[+b.dataset.i]);b.classList.toggle("off",!on);b.tabIndex=on?0:-1});lay()};
+const gf=$("#gf");
+gf.innerHTML=`<span class="trk" aria-hidden="true"></span><span class="pen" aria-hidden="true"></span><div class="fmks">${[["all","Todas"],["tab",GK.tab],["dec",GK.dec],["mov",GK.mov]].map(([k,n],i)=>`<button type="button" class="fmk" data-k="${k}" aria-pressed="${!i}"><span>${n}</span><b>${k==="all"?GA.length:GA.filter(g=>g.k===k).length}</b></button>`).join("")}</div>`;
+const pen=()=>{const b=gf.querySelector('[aria-pressed="true"]');gf.querySelector(".pen").style.transform=`translateX(${b.offsetLeft+b.offsetWidth/2-9}px)`};
+gf.addEventListener("click",e=>{const b=e.target.closest(".fmk");if(!b)return;gf.querySelectorAll(".fmk").forEach(x=>x.setAttribute("aria-pressed",x===b));pen();showGal(b.dataset.k)});
+showGal("all");pen();
+let rz;const relayout=()=>{clearTimeout(rz);rz=setTimeout(()=>{lay();pen();size();rtl();rts()},120)};
+addEventListener("resize",relayout);document.fonts&&document.fonts.ready.then(()=>{lay();pen();rtl();BW=0;size()});
+"ResizeObserver"in window&&new ResizeObserver(relayout).observe(gal);
+
+/* ===== CENA 06 · DO RISCO À PEÇA: a tábua muda de estado com o passo ===== */
+const pb=$("#pboard"),pst=$("#pst"),scs=$$(".stack .sc"),SN=["01 · O risco","02 · A medida","03 · A plaina","04 · A peça"];
+const pio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const i=scs.indexOf(e.target);scs.forEach((s,k)=>s.classList.toggle("on",k===i));pb.dataset.s=i+1;pst.textContent=SN[i]}),{rootMargin:"-42% 0px -48% 0px"});
+scs.forEach(s=>pio.observe(s));
+
+/* ===== CENA 07 · O PINUS: anéis de crescimento desenhados pela rolagem ===== */
+const rg=$("#rg"),RR=rnd(42),NR=20;let rs="";
+for(let i=0;i<NR;i++){const r=5+i*4.4+RR()*1.3;let d="";for(let a=0;a<=72;a++){const t=a/72*Math.PI*2,w=1+.03*Math.sin(t*3+i*.35)+.018*Math.sin(t*7+i)+(i/NR)*.05*Math.sin(t*2+1);d+=(a?"L":"M")+(Math.cos(t)*r*w).toFixed(1)+" "+(Math.sin(t)*r*w*.95).toFixed(1)}rs+=`<path pathLength="1" d="${d}Z" style="stroke-width:${(.5+RR()*1.4).toFixed(2)}"/>`}
+rg.innerHTML=`<circle class="ctr" r="4"/>${rs}<path class="bark" pathLength="1" d="M0 -91C52 -92 94 -50 93 3C92 55 50 93 -2 92C-55 91 -94 52 -92 -2C-90 -54 -50 -90 0 -91Z"/>`;
+const rp=[...rg.querySelectorAll("path")],sob=$("#sobre"),par=$("#parceria"),trc=$("#trace path:last-child");
+function scrollScenes(){
+ const r=sob.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0){const pr=cl((innerHeight-r.top)/(innerHeight*.95));rp.forEach((p,i)=>p.style.strokeDashoffset=cl(1-(pr*(rp.length+3)-i*1.05)))}
+ const q=par.getBoundingClientRect();if(q.top<innerHeight&&q.bottom>0)trc.style.strokeDashoffset=1-cl((innerHeight-q.top)/(innerHeight*.8))}
+
+/* ===== revelações com gesto (cortina, deslize, queda) + rede de segurança ===== */
+const ro=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");ro.unobserve(x.target)}}),{threshold:.1,rootMargin:"0px 0px -5% 0px"});
+function revealAll(els,kind,mod=4){els.forEach((el,i)=>{el.dataset.rv=kind;el.style.setProperty("--rd",i%mod);ro.observe(el)})}
+$$("main .head h2,#sobre h2,.lct h2,.fbox h2").forEach((h,i)=>{const a=5+((i*3)%5),b=9-((i*5)%5);h.insertAdjacentHTML("afterend",`<svg class="uline" viewBox="0 0 260 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 ${a}C70 ${b} 150 ${a} 258 ${b-2}"/></svg>`)});
+revealAll($$("main .head"),"slide",1);revealAll($$(".duo>div"),"drop",2);revealAll($$(".faq details"),"slide",6);revealAll($$(".bf,.fbox"),"drop",1);
+revealAll($$(".lct,.lcm,.pvis"),"wipe",2);revealAll($$(".stats>div"),"wipe",3);revealAll($$(".fg>div"),"slide",4);revealAll($$("#rail .lc"),"drop");revealAll($$("#sobre .rv,#parceria .band>*"),"slide",2);
+const net=()=>$$("[data-rv]:not(.in)").forEach(el=>{if(el.getBoundingClientRect().top<innerHeight*.98)el.classList.add("in")});setInterval(net,1200);addEventListener("load",net);
+$$(".faq details").forEach(d=>d.addEventListener("toggle",()=>{if(d.open)d.querySelector("p").animate([{opacity:0,transform:"translateY(-8px)"},{opacity:1,transform:"none"}],{duration:420,easing:"cubic-bezier(.2,.7,.2,1)"})}));
+
+/* ===== um laço só ===== */
+size();
+function frame(ts){requestAnimationFrame(frame);const dt=Math.min(.05,(ts-lastTs)/1000||0);lastTs=ts;if(!paused)amb+=dt;
+ if(document.hidden)return;if(heroOn||shav.length)drawHero(ts);scrollScenes()}
+requestAnimationFrame(frame);
 })();
 /* ===== Acessibilidade (prévia): estado dos botões de escolha anunciado a leitores de tela; Esc fecha o menu ===== */
 (()=>{const sync=el=>{if(el.matches("button.chip,button.mc,button.sw,.views button"))el.setAttribute("aria-pressed",el.classList.contains("on"))};
