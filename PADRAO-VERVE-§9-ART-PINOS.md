@@ -15,15 +15,16 @@
 
 ## (a) Lógica de layout herdada do ritual da marceneira
 
-A página é **a bancada vista de cima**. Cada seção é um momento do ofício, na mesma ordem
-em que uma peça nasce na ART PINOS ("Conversa → Planejamento → Produção → Entrega", texto da própria dona).
+A página é **a bancada vista de cima**. Cada seção é um momento do ofício. Desde a rodada 4, a ordem segue
+a decisão de quem chega pelo Google: primeiro a promessa (a tábua), depois a prova (as peças dela e o Instagram real),
+depois a ferramenta (o 3D com preço), e só então o restante.
 
 | Cena | Seção (texto dela, mantido) | Objeto da oficina que dá o layout |
 |---|---|---|
 | 01 · A tábua | Hero: "Madeira com assinatura, feita só para você." | **A tábua de pinus bruta sobre a bancada, a plaina e a fita métrica** |
-| 02 · As linhas | "Peças feitas sob medida, do pinus ao planejado." | Tábuas numeradas a lápis (Nº 01, 02…) e **fita métrica que corre junto com o trilho** |
-| 03 · A bancada | "Feito pela ART PINOS." | **Peças reais deitadas na bancada**, presas com fita crepe, legenda a lápis; filtro = **marcas na fita métrica** |
-| 04 · O risco | "Monte sua peça em 3D." | A prancheta: régua no topo da visualização. O configurador aparece como o lugar do risco |
+| 02 · A bancada | "Feito pela ART PINOS." | **Peças reais deitadas na bancada**, presas com fita crepe, legenda a lápis; filtro = **marcas na fita métrica** |
+| 03 · O risco | "Monte sua peça em 3D." | A prancheta: régua no topo da visualização. O configurador aparece como o lugar do risco |
+| 04 · As linhas | "Peças feitas sob medida, do pinus ao planejado." | Tábuas numeradas a lápis (Nº 01, 02…) e **fita métrica que corre junto com o trilho** |
 | 05 · Uma ou muitas | "Uma peça única ou muitas peças." | Uma tábua sozinha × **pilha de tábuas** (atacado) |
 | 06 · Do risco à peça | "Da sua ideia até a peça pronta." | **Uma tábua que muda de estado conforme se rola**: risco a lápis → cotas ("sua medida", "altura") → plaina → peça real (aparador de pinus de três portas) |
 | 07 · O pinus | "Por que pinus?" | **Anéis de crescimento** de um tronco que se desenham ao rolar ("madeira de cultivo") |
