@@ -964,17 +964,25 @@ function wood(W,Hh,seed,vertical,s){
  const g=x.createLinearGradient(0,0,cw,0);g.addColorStop(0,"#DDB27A");g.addColorStop(.45,"#F0D19E");g.addColorStop(.7,"#EBC992");g.addColorStop(1,"#DFB57D");x.fillStyle=g;x.fillRect(0,0,cw,cl2);
  for(let i=0;i<18;i++){x.fillStyle=R()<.5?`rgba(206,150,88,${.05+R()*.09})`:`rgba(250,228,186,${.06+R()*.1})`;x.fillRect(R()*cw,0,3*s+R()*cw*.07,cl2)}
  const K=[0,1].map(()=>({x:cw*(.2+R()*.6),y:cl2*(.15+R()*.7),r:cw*(.02+R()*.018)}));
- const N=Math.round(cw/(6.5*s));
- for(let i=0;i<N;i++){const x0=i/N*cw+R()*3*s,ph=R()*6;x.beginPath();
-  for(let y=-10;y<=cl2+10;y+=5*s){let X=x0+Math.sin(y/(170*s)+ph)*3*s+Math.sin(y/(47*s)+ph*2)*1.1*s;
+ /* veio irregular: anéis de crescimento (lenho claro largo + lenho tardio em feixes), deriva compartilhada, ondulação, espessura e tom variando ao longo da linha */
+ const dA=R()*6,dB=R()*6,dC=R()*6,sl=(R()-.5)*14*s;
+ const drift=(y,x0)=>(Math.sin(y/(420*s)+dA)*9*s+Math.sin(y/(150*s)+dB)*3.2*s)*(.55+.45*Math.sin(x0/(cw*.27)+dC))+sl*y/cl2;
+ const L=[];let xp=-6*s;
+ while(xp<cw+6*s){xp+=(7+R()*20)*s;L.push({x:xp,late:0});const n=R()<.7?1+Math.floor(R()*4):0;for(let j=0;j<n;j++){xp+=(1.4+R()*3.2)*s;L.push({x:xp,late:1})}}
+ for(const l of L){const w1=(70+R()*240)*s,a1=(.4+R()*3.6)*s,p1=R()*6,w2=(18+R()*50)*s,a2=R()*1.1*s,p2=R()*6,nw=(60+R()*200)*s,np=R()*6,
+  base=l.late?.24+R()*.24:.06+R()*.14,lw=(l.late?1+R()*1.7:.35+R()*.8)*s,seg=(30+R()*90)*s,col=l.late?"138,82,36":"160,104,52";
+  let y=-10,pX=null,pY=null,acc=0,al=base;x.lineWidth=lw;
+  while(y<=cl2+10){let X=l.x+drift(y,l.x)+Math.sin(y/w1+p1)*a1+Math.sin(y/w2+p2)*a2;
    for(const k of K){const dy=(y-k.y)/(k.r*3.2),dx=(X-k.x)/(k.r*3.4);X+=Math.sign(X-k.x||1)*k.r*1.9*Math.exp(-dy*dy-dx*dx)}
-   y<-5?x.moveTo(X,y):x.lineTo(X,y)}
-  x.strokeStyle=`rgba(150,94,44,${.1+R()*.26})`;x.lineWidth=(.5+R()*1.5)*s;x.stroke()}
- const ax=cw*(.38+R()*.24),ay=cl2*(.18+R()*.25);
- for(let k=1;k<=11;k++){const top=ay+k*cl2*.028,sp=k*cw*.021;x.beginPath();
-  for(let t=-1;t<=1.001;t+=.04){const X=ax+t*sp*3+Math.sin(t*4+k)*1.5*s,Y=top+t*t*cl2*.4;t<-.99?x.moveTo(X,Y):x.lineTo(X,Y)}
-  x.strokeStyle=`rgba(140,84,38,${.18+R()*.22})`;x.lineWidth=(.8+R()*1.6)*s;x.stroke();
-  for(const sg of[-1,1]){x.beginPath();x.moveTo(ax+sg*sp*3,top+cl2*.4);for(let y=top+cl2*.4;y<=cl2+8;y+=6*s)x.lineTo(ax+sg*sp*3+Math.sin(y/(90*s)+k)*2*s,y);x.stroke()}}
+   if(pX!==null&&al>.02){x.strokeStyle=`rgba(${col},${al.toFixed(3)})`;x.beginPath();x.moveTo(pX,pY);x.lineTo(X,y);x.stroke()}
+   pX=X;pY=y;const st=(4+R()*3)*s;y+=st;acc+=st;
+   if(acc>seg){acc=0;const m=.5+.5*Math.sin(y/nw+np)+(R()-.5)*.5;al=m<.12?0:base*Math.min(1.25,m+.2);x.lineWidth=lw*(.7+R()*.6)}}}
+ const ax=cw*(.38+R()*.24),ay=cl2*(.18+R()*.25);let sp=0,top=ay;
+ for(let k=1;k<=11;k++){sp+=cw*(.007+R()*.013);top+=cl2*(.014+R()*.03);const late=R()<.45,ww=(late?1.1+R()*1.6:.5+R()*.9)*s,am=(.8+R()*3)*s,ph=R()*6;x.beginPath();
+  for(let t=-1;t<=1.001;t+=.04){const X=ax+t*sp*3+drift(top,ax)+Math.sin(t*(3+R()*.6)+k)*1.5*s,Y=top+t*t*cl2*(.36+((k*37)%9)/200);t<-.99?x.moveTo(X,Y):x.lineTo(X,Y)}
+  x.strokeStyle=`rgba(140,84,38,${late?.22+R()*.2:.08+R()*.12})`;x.lineWidth=ww;x.stroke();
+  const by=top+t2(k);function t2(k){return cl2*(.36+((k*37)%9)/200)}
+  for(const sg of[-1,1]){x.beginPath();x.moveTo(ax+sg*sp*3+drift(by,ax),by);for(let y=by;y<=cl2+8;y+=(5+R()*3)*s)x.lineTo(ax+sg*sp*3+drift(y,ax)+Math.sin(y/(60*s+k*12*s)+ph)*am*Math.min(1,(y-by)/(60*s)),y);x.stroke()}}
  for(const k of K){const rg=x.createRadialGradient(k.x,k.y,0,k.x,k.y,k.r*1.4);rg.addColorStop(0,"rgba(92,52,22,.85)");rg.addColorStop(.55,"rgba(130,78,34,.55)");rg.addColorStop(1,"rgba(150,94,44,0)");x.fillStyle=rg;x.beginPath();x.ellipse(k.x,k.y,k.r*1.4,k.r*2,0,0,7);x.fill();
   for(let r=1;r<4;r++){x.strokeStyle=`rgba(110,64,28,${.35-r*.07})`;x.lineWidth=s;x.beginPath();x.ellipse(k.x,k.y,k.r*(.5+r*.45),k.r*(.8+r*.6),0,0,7);x.stroke()}}
  const sh=x.createLinearGradient(0,0,cw,cl2*.6);sh.addColorStop(0,"rgba(255,255,255,.14)");sh.addColorStop(.5,"rgba(255,255,255,0)");sh.addColorStop(1,"rgba(255,240,210,.08)");x.fillStyle=sh;x.fillRect(0,0,cw,cl2);
