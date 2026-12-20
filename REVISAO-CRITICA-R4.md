@@ -60,6 +60,7 @@
    - Está no menu fixo, no botão de pausa fixo e nas 11 etiquetas do trilho.
    - Num Android médio, desfoque sobre conteúdo que rola é dos efeitos mais caros.
 7. **O botão flutuante de WhatsApp pulsa animando `box-shadow`**, o que repinta o botão em todo quadro, para sempre.
+   - *Correção feita na cirurgia:* o botão flutuante **não** tinha animação. O `@keyframes pl` existia no CSS, mas nada o usava: era CSS morto, e saiu junto com o resto. Os vilões escondidos de verdade eram outros e estão na seção DEPOIS.
 8. **Fotos maiores que o espaço onde aparecem.**
    - A galeria baixa fotos de 780 px para cartões de 160 a 330 px no celular.
    - As miniaturas de 52 px do visualizador carregam as 16 fotos em tamanho cheio.
@@ -126,6 +127,122 @@
    - Instagram real como prova logo na bancada.
    - Nada inventado.
 
-## DEPOIS
+## DEPOIS — resultados da cirurgia
 
-(preenchido após a cirurgia — ver seção "Resultados" abaixo)
+Medido ao vivo na prévia (commit `6588146`), **mesmo aparelho simulado, mesma rede e mesmo script** do ANTES.
+
+### Números: antes × depois
+
+| Medida (celular A17 simulado, rede 4G lenta) | ANTES | DEPOIS | Diferença |
+|---|---|---|---|
+| Peso total depois de rolar o site inteiro | 987 KB | **668 KB** | −32% |
+| Peso das fotos | 656 KB | **336 KB** | −49% |
+| Peso da primeira carga | 262 KB | **239 KB** | −9% |
+| Pedidos de rede | 23 | **19** | −4 |
+| Primeiro conteúdo na tela (FCP) | 1,08 s | **0,68 s** | −37% |
+| Maior conteúdo na tela (LCP) | 1,08 s | **0,68 s** | −37% |
+| Página carregada (load) | 1,94 s | **1,45 s** | −25% |
+| Tempo de travamento na carga (TBT) | 928 ms | **458 ms** | −51% |
+| Thread ocupada **parada** no topo | 100% | **1%** | o celular descansa |
+| Thread ocupada **parada** na galeria | 90% | **0%** | o celular descansa |
+| Thread ocupada com o 3D fora da tela | rodava sempre | **0%** | o 3D dorme |
+| Aplainar: quadros por segundo | 25 fps | **59 fps** | fluido |
+| Aplainar: quadros travados | 46% | **0%** | |
+| Site inteiro rolado: quadros por segundo | 30 fps | **54 fps** | |
+| Site inteiro rolado: quadros travados | 24% | **0%** | |
+| Altura da página no celular | 19.684 px (~23 telas) | **17.915 px (~21 telas)** | −9% |
+
+**O que ainda pesa, e por quê:**
+- **O pior quadro isolado da rolagem (583 ms)** é o three.js (148 KB comprimido) sendo interpretado uma única vez, quando o 3D se aproxima. Ele acontece uma vez, não trava a rolagem depois e só existe para quem chega perto do configurador.
+- **Com o 3D na tela e girando sozinho**, o teste ainda mostra a thread cheia. Isso é a renderização por software do teste, que não tem placa de vídeo. Mesmo assim, reduzi o trabalho:
+  - o 3D desenha só quando algo muda;
+  - girando sozinho, desenha a 30 quadros por segundo;
+  - a densidade de pixels caiu de 2× para 1,5×;
+  - as cotas só reescrevem o texto quando o número muda.
+- **Fontes (135 KB)** são a tipografia dela (âncora) e ficam como estão.
+
+### O que causava a lentidão, e o que foi feito
+
+1. **A tábua do topo era redesenhada inteira a cada quadro.** Agora ela é pintada **uma vez**: tábua lisa, tábua bruta, linha de corte e risco "sua medida". O aplainar só **desliza camadas** (transform), que é o trabalho mais barato do navegador.
+2. **O veio era desenhado com milhares de traços soltos e gerado duas vezes.** Agora os traços vão em lote por segmento, com o mesmo desenho. A textura de fundo é gerada com o navegador ocioso e vira um arquivo (blob) em vez de uma string gigante.
+3. **O loop de animação nunca parava.** Agora existe um loop só, que **dorme** quando nada se move e acorda com a rolagem.
+4. **Os 16 cartões da galeria flutuavam para sempre.** A flutuação saiu (era também um conflito, veja abaixo).
+5. **O 3D renderizava em todo quadro e carregava cedo demais.** Agora:
+   - ele carrega a 600 px da cena (antes eram 900 px);
+   - desenha só quando a câmera ou a peça mudam;
+   - **para de vez fora da tela**. Antes ele seguia pedindo quadros escondido: o observador lia o aviso errado quando chegavam vários de uma vez.
+6. **Desfoque (`backdrop-filter`) em elementos fixos.** Saiu do menu no celular, do botão de pausa e das etiquetas do trilho. No lugar, um fundo escuro sólido com o mesmo tom.
+7. **Fotos grandes demais para o espaço.** Cada foto ganhou versões de 480 px (cartões) e de 160 px (miniaturas do visualizador), em WebP. O navegador escolhe pelo `srcset`. A foto do clímax tem uma versão de 640 px e só carrega quando a plaina se aproxima, porque não é o que aparece primeiro.
+8. **Textura SVG `feTurbulence` em todo fundo de madeira.** Saiu. A textura agora é a mesma madeira desenhada da tábua, gerada uma vez.
+9. **Vilões escondidos encontrados na cirurgia:**
+   - **Uma classe com nome repetido (`out`)** fazia o bloco de texto e os botões do hero, no celular, herdarem a animação de um letreiro antigo. Os botões "Solicitar orçamento / Ver o portfólio" **deslizavam para fora da tela**, na fonte errada e com contorno amarelo. Era um bug de conversão grave, já corrigido.
+   - **O balanço da plaina** repintava a sombra a cada quadro. Agora a sombra mora no próprio desenho e a animação vai para a placa de vídeo. Ele balança 3 vezes quando a plaina para e descansa.
+   - **Os anéis do pinus ("Sobre")** giravam na thread principal. Agora giram na placa de vídeo.
+   - **O pulso do alfinete no mapa** pulsava para sempre. Agora pulsa 3 vezes quando a seção aparece.
+10. **CSS morto:** cerca de 3,4 mil caracteres de regras que nada usava saíram, entre eles letreiro, selos, chips, molduras antigas, `@keyframes spin` e `pl`.
+
+### O que foi cortado
+
+- **A seção final "Prefere falar direto?" (`#contato`)**, que repetia WhatsApp, Instagram e Maps logo depois de "Onde a ART PINOS está". O Instagram foi para onde ele prova alguma coisa, na galeria.
+- **O brilho que varria a tábua** (decoração sem verbo).
+- **As aparas fantasma** que nasciam sem ninguém aplainar. Agora a apara só existe como consequência do gesto.
+- **O pulo da setinha da dica.** No topo sobra **um** movimento: a plaina que balança e diz "puxe".
+- **A flutuação dos cartões da galeria.**
+- **Os 16 cartões de uma vez no celular.** Agora são 8, mais o botão "Ver mais N peças da bancada". Nenhuma foto foi apagada.
+- **30% do caminho do aplainar:**
+  - computador: de 150% para 130% de uma tela;
+  - celular: de 150% para 100%.
+- **A pílula "Pausar movimento" com texto.** Virou um ícone redondo de 44 px, com o mesmo rótulo acessível, e não disputa mais com "Pedir orçamento".
+
+### Como cada conflito foi resolvido
+
+| # | Conflito | Solução |
+|---|---|---|
+| 1 | Primeira tela do celular sem botão | O botão flutuante "Pedir orçamento" aparece **desde a primeira tela** no celular |
+| 2 | Aplainar longo demais | Celular de 150% para 100% de uma tela; computador para 130% |
+| 3 | Três movimentos no topo | Fica só o balanço da plaina |
+| 4 | Aparas fantasma | Removidas; só o gesto gera aparas |
+| 5 | Cartões flutuando sob o dedo | Cartões parados |
+| 6 | Duas pílulas fixas competindo | Pausa vira ícone discreto |
+| 7 | Fotos repetidas em sequência | As fotos do trilho são escolha dela e ficaram. A ordem mudou: **Bancada → 3D → Linhas**, e o configurador separa as duas vitrines |
+| 8 | 16 cartões no celular | 8 + "Ver mais" |
+| 9 | Final redundante | Seção `#contato` removida; o rodapé e "Onde" cobrem tudo |
+| 10 | Clímax sem saída | Botão **"Quero uma tábua assim →"** aparece sobre a peça revelada (WhatsApp com a peça na mensagem) |
+| 11 | Página longa | −1.770 px e o formulário fica mais perto. A ordem agora é: promessa (tábua) → prova (bancada) → ferramenta (3D) → serviços |
+
+### Mudanças de conversão (todas dentro das regras de honestidade)
+
+1. **CTA no clímax:** quando a plaina revela a tábua em folha, aparece "Quero uma tábua assim →". Ele abre o WhatsApp com "Vi no site da ART PINOS a tábua de pinus em formato de folha e quero uma peça assim." O desejo vira conversa no mesmo segundo.
+2. **"Pedir orçamento" desde a primeira tela no celular** (antes só aparecia depois de 520 px rolados).
+3. **Os botões do hero no celular voltaram a funcionar de verdade** (bug do letreiro).
+4. **Prova real logo depois da promessa:**
+   - a galeria (peças dela) agora vem logo após o topo;
+   - um botão "Mais peças no Instagram @art_pinos" leva ao perfil real dela.
+5. **Ordem de venda:** promessa → prova → ferramenta (3D com preço e WhatsApp) → o que fazemos → profissionais → processo → sobre → dúvidas → orçamento → onde. O menu segue essa mesma ordem.
+6. **Nada inventado:** nenhuma avaliação, horário, endereço, prazo ou número novo. Os textos, preços e modelos do configurador estão intactos.
+
+### Âncoras conferidas (intocadas)
+
+- **Logotipo, cores, Fraunces + Manrope, textos e voz dela.**
+- **Configurador:** mesmos modelos, medidas iniciais, preços e mensagens. Mudaram só a cadência de desenho e o momento de carregar.
+- **Assinatura do aplainar:**
+  - funciona com rolagem, arraste da plaina, deslize na tábua e teclado;
+  - mesma régua, mesma fita e mesma frase "Sua ideia vira madeira.";
+  - agora a 59 fps.
+- **Nota:** a numeração das cenas mudou com a nova ordem (02 Bancada, 03 Risco, 04 Linhas). A tabela de cenas da ficha `PADRAO-VERVE-§9-ART-PINOS.md` reflete a ordem da rodada 3.
+
+### Verificação
+
+- **Ao vivo em 390×844 e 1366×900:**
+  - sem rolagem horizontal;
+  - sem erros de console. No celular aparecem só avisos do driver de vídeo por software do próprio teste.
+- **Acessibilidade (axe-core):** 0 violações nas duas larguras.
+- **Testes funcionais, todos passando:**
+  - todos os links de WhatsApp com mensagem;
+  - formulário;
+  - configurador (troca de modelo, mensagem e fallback sem 3D);
+  - visualizador de fotos;
+  - arraste da plaina por toque e por mouse;
+  - deslize na tábua;
+  - teclado (PageDown).
+
