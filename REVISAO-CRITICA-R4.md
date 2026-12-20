@@ -189,9 +189,9 @@ Medido ao vivo na prévia (commit `6588146`), **mesmo aparelho simulado, mesma r
 - **O pulo da setinha da dica.** No topo sobra **um** movimento: a plaina que balança e diz "puxe".
 - **A flutuação dos cartões da galeria.**
 - **Os 16 cartões de uma vez no celular.** Agora são 8, mais o botão "Ver mais N peças da bancada". Nenhuma foto foi apagada.
-- **30% do caminho do aplainar:**
-  - computador: de 150% para 130% de uma tela;
-  - celular: de 150% para 100%.
+- **Parte do caminho do aplainar:**
+  - computador: de 170% para 130% de uma tela (−24%);
+  - celular: de 150% para 100% (−33%).
 - **A pílula "Pausar movimento" com texto.** Virou um ícone redondo de 44 px, com o mesmo rótulo acessível, e não disputa mais com "Pedir orçamento".
 
 ### Como cada conflito foi resolvido
@@ -199,7 +199,7 @@ Medido ao vivo na prévia (commit `6588146`), **mesmo aparelho simulado, mesma r
 | # | Conflito | Solução |
 |---|---|---|
 | 1 | Primeira tela do celular sem botão | O botão flutuante "Pedir orçamento" aparece **desde a primeira tela** no celular |
-| 2 | Aplainar longo demais | Celular de 150% para 100% de uma tela; computador para 130% |
+| 2 | Aplainar longo demais | Celular de 150% para 100% de uma tela; computador de 170% para 130% |
 | 3 | Três movimentos no topo | Fica só o balanço da plaina |
 | 4 | Aparas fantasma | Removidas; só o gesto gera aparas |
 | 5 | Cartões flutuando sob o dedo | Cartões parados |
